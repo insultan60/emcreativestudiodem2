@@ -681,7 +681,7 @@ export const SITE_BODY_HTML = `
               <li>Two content pieces a month</li>
               <li>Quarterly design refresh</li>
               <li>Monthly revenue report</li>
-            </ul>          <span class="btn btn--paper">Start here <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></span>
+            </ul>          <a class="btn btn--paper" href="/contact">Start here <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
           </div>
         </div>
       </button>
@@ -700,7 +700,7 @@ export const SITE_BODY_HTML = `
               <li>Monthly content shoot</li>
               <li>Landing pages on request</li>
               <li>A strategist on standing call</li>
-            </ul>          <span class="btn btn--dark">Start here <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></span>
+            </ul>          <a class="btn btn--dark" href="/contact">Start here <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
           </div>
         </div>
       </button>
@@ -718,7 +718,7 @@ export const SITE_BODY_HTML = `
               <li>Multi-market campaign work</li>
               <li>Dedicated studio team</li>
               <li>Weekly working sessions</li>
-            </ul>          <span class="btn btn--dark">Talk to us <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></span>
+            </ul>          <a class="btn btn--dark" href="/contact">Talk to us <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
           </div>
         </div>
       </button>
