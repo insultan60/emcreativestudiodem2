@@ -6,11 +6,11 @@ import { INDUSTRY_LINKS } from "@/lib/details";
 const STRIP_SERVICES = [
   { name: "Social Media", href: "/services/social-media-management" },
   { name: "Branding", href: "/services/branding-strategy" },
-  { name: "Websites", href: "/services/website-design" },
   { name: "Content", href: "/services/content-creation" },
+  { name: "Advertising", href: "/services/digital-advertising" },
   { name: "Email", href: "/services/email-marketing" },
   { name: "Print", href: "/services/print-digital-marketing" },
-  { name: "Advertising", href: "/services/digital-advertising" },
+  { name: "Websites", href: "/services/website-design" },
   { name: "SEO", href: "/services/seo" },
 ];
 const STRIP_INDUSTRIES = INDUSTRY_LINKS;
@@ -251,7 +251,7 @@ export const SITE_BODY_HTML = `
     <!-- Phones only (display:none above 720px). The figures are the stats
          section's own, so if those change, change these with them. -->
     <ul class="hero__proof" aria-label="The studio at a glance">
-      <li><b>240+</b> sites</li>
+      <li><b>6</b> marketing disciplines</li>
       <li><b>98%</b> retention</li>
       <li><b>7 yrs</b> in LA</li>
     </ul>
@@ -382,8 +382,8 @@ export const SITE_BODY_HTML = `
       </span>
       <h2 class="h2" data-rise>Six disciplines, <span class="tint">one studio</span></h2>
       <p class="lede" data-rise style="margin-top:18px">
-        Most agencies hand you a channel. We hand you the whole picture, because search, design and
-        content only work when they are saying the same thing.
+        Most agencies hand you a channel. We run your whole marketing: social, content, email, ads and
+        print, under one brand, so every post, campaign and listing launch says the same thing.
       </p>
       <ol class="svc-index" id="svcIndex" data-rise>
         <li aria-selected="true"><button type="button" data-go="0" data-hot><span class="n">01</span> Social Media Management <span class="bar"></span></button></li>
@@ -478,7 +478,7 @@ export const SITE_BODY_HTML = `
         </span>
         <h2 class="h2" data-rise>Four steps. No mystery.</h2>
       </div>
-      <p class="lede" data-rise>Every engagement follows the same spine, whether it is a one-page site or a full rebrand.</p>
+      <p class="lede" data-rise>Every engagement follows the same spine, whether it is a social launch, an ad campaign or a full rebrand.</p>
     </div>
 
     <div class="stack">
@@ -578,6 +578,34 @@ export const SITE_BODY_HTML = `
     </div>
   </div>
 </section>
+
+<!-- ========================= TESTIMONIAL ======================= -->
+<section class="quote" id="testimonials">
+  <!-- background quote mark -->
+  <span class="quote__bg-mark" aria-hidden="true">&ldquo;</span>
+
+  <!-- subtle abstract lines -->
+  <div class="quote__line" style="width:120px;height:1.5px;top:22%;left:8%;transform:rotate(-15deg);"></div>
+  <div class="quote__line" style="width:80px;height:1.5px;top:70%;right:10%;transform:rotate(20deg);"></div>
+  <div class="quote__line" style="width:60px;height:1.5px;bottom:18%;left:14%;transform:rotate(8deg);"></div>
+  <div class="quote__line" style="width:100px;height:1px;top:35%;right:6%;transform:rotate(-8deg);opacity:.08;"></div>
+
+  <!-- floating client monogram bubbles -->
+  <div class="quote__floats" id="quoteFloats"></div>
+
+  <div class="wrap">
+    <span class="eyebrow" style="margin-bottom:clamp(28px,4vh,44px);">Client Testimonials</span>
+    <div class="quote__inner">
+      <div class="quote__icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11 7.5a4.5 4.5 0 0 0-9 0c0 3.5 3.5 6.5 4.5 7.5h1c-1-2-1.5-3.5-1-5A4.5 4.5 0 0 0 11 7.5zm11 0a4.5 4.5 0 0 0-9 0c0 3.5 3.5 6.5 4.5 7.5h1c-1-2-1.5-3.5-1-5A4.5 4.5 0 0 0 22 7.5z"/></svg>
+      </div>
+      <p class="quote__text" id="quoteText"></p>
+      <div class="quote__cite" id="quoteCite"></div>
+      <div class="quote__dots" id="quoteDots"></div>
+    </div>
+  </div>
+</section>
+
 
 <!-- ============================ TEAM ============================= -->
 <section class="sec team" id="team">
@@ -830,33 +858,6 @@ export const SITE_BODY_HTML = `
       <a class="btn btn--dark" href="/templates" data-hot>
         See all templates <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg>
       </a>
-    </div>
-  </div>
-</section>
-
-<!-- ========================= TESTIMONIAL ======================= -->
-<section class="quote" id="testimonials">
-  <!-- background quote mark -->
-  <span class="quote__bg-mark" aria-hidden="true">&ldquo;</span>
-
-  <!-- subtle abstract lines -->
-  <div class="quote__line" style="width:120px;height:1.5px;top:22%;left:8%;transform:rotate(-15deg);"></div>
-  <div class="quote__line" style="width:80px;height:1.5px;top:70%;right:10%;transform:rotate(20deg);"></div>
-  <div class="quote__line" style="width:60px;height:1.5px;bottom:18%;left:14%;transform:rotate(8deg);"></div>
-  <div class="quote__line" style="width:100px;height:1px;top:35%;right:6%;transform:rotate(-8deg);opacity:.08;"></div>
-
-  <!-- floating client monogram bubbles -->
-  <div class="quote__floats" id="quoteFloats"></div>
-
-  <div class="wrap">
-    <span class="eyebrow" style="margin-bottom:clamp(28px,4vh,44px);">Client Testimonials</span>
-    <div class="quote__inner">
-      <div class="quote__icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11 7.5a4.5 4.5 0 0 0-9 0c0 3.5 3.5 6.5 4.5 7.5h1c-1-2-1.5-3.5-1-5A4.5 4.5 0 0 0 11 7.5zm11 0a4.5 4.5 0 0 0-9 0c0 3.5 3.5 6.5 4.5 7.5h1c-1-2-1.5-3.5-1-5A4.5 4.5 0 0 0 22 7.5z"/></svg>
-      </div>
-      <p class="quote__text" id="quoteText"></p>
-      <div class="quote__cite" id="quoteCite"></div>
-      <div class="quote__dots" id="quoteDots"></div>
     </div>
   </div>
 </section>
