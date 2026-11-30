@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import Snow from "@/components/Snow";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           nothing inside the body is excused from hydration checking. */}
       <body suppressHydrationWarning>
         {children}
+        <Snow />
         {/* Phones only: slides the nav badge away while scrolling down so it
             stops covering headings. Every route has the same nav, so it is
             loaded once here rather than from each page. */}
