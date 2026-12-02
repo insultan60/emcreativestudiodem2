@@ -533,7 +533,11 @@ body.film-on .atmos__veil{ opacity:1; }
      the cut-off is never a line. */
   height:168vh;
   pointer-events:none;
-  background:url("/images/cloud-plate.webp") center top / cover no-repeat;
+  /* Snowy-night studio photo under a light black veil so the cream
+     headline reads on it. Raise the veil's alpha to darken it. */
+  background:
+    linear-gradient(rgba(18,12,6,.45), rgba(18,12,6,.45)),
+    url("/images/hero-snow.webp") center top / cover no-repeat;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%);
           mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%);
   opacity:0;
@@ -3151,3 +3155,29 @@ html body .sec, html body .quote{
   .tplh{ flex:0 0 78%; scroll-snap-align:start; }
   .tplh-foot .btn{ flex:1 1 100%; justify-content:center; }
 }
+
+/* Home "Marketing, handled" band: the SEO card grid at four across */
+.mkt-band{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+@media (max-width:1180px){ .mkt-band{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width:640px){ .mkt-band{ grid-template-columns:1fr; } }
+
+/* ==================================================================
+   BOLD SECTIONS (home, right after the first screen)
+   Oversized display type, hard blocks of espresso and paper.
+   ================================================================== */
+.bx-intro{ background:var(--paper); padding:clamp(70px,11vh,130px) 0; }
+.bx-intro__row{ display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(32px,6vw,90px); align-items:start; }
+.bx-intro__hl{ font-family:var(--display); font-weight:700; font-size:clamp(2rem,3.6vw,3.2rem); line-height:1.08; letter-spacing:-.03em; color:var(--ink); margin:0 0 clamp(24px,4vh,40px); max-width:14ch; }
+.bx-intro__txt{ font-size:clamp(1rem,1.2vw,1.12rem); line-height:1.6; color:var(--ink-soft); margin:0; }
+.bx-intro__stats{ display:flex; gap:clamp(24px,4vw,56px); margin-top:clamp(26px,4vh,40px); flex-wrap:wrap; }
+.bx-intro__stats b{ display:block; font-family:var(--display); font-weight:600; font-size:clamp(2rem,3.4vw,2.9rem); letter-spacing:-.03em; color:var(--ink); line-height:1; }
+.bx-intro__stats span{ display:block; margin-top:8px; font-size:13px; color:var(--ink-soft); }
+
+@media (max-width:900px){ .bx-intro__row{ grid-template-columns:1fr; } }
+
+/* Hero type in cream over the dark snowy photo */
+.hero .eyebrow{ color:rgba(246,244,241,.85); border-color:rgba(246,244,241,.35); }
+.hero .eyebrow .crown{ color:var(--champagne); }
+.hero__hl{ color:var(--paper); text-shadow:0 2px 24px rgba(0,0,0,.35); }
+.hero__hl .tint{ color:var(--champagne); }
+.hero__proof, .hero__proof b{ color:var(--paper); }

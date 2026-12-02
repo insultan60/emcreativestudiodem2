@@ -17,7 +17,7 @@
   /* Home leads the panel: on a phone the logo opens the menu rather than
      linking home, so without it there was no way back to the home page. */
   const links = [{ href: '/', label: 'Home' }].concat(
-    [...document.querySelectorAll('.nav .nav-links a')]
+    [...document.querySelectorAll('.nav .nav-links a.nav-top')]
       .map(a => ({ href: a.getAttribute('href'), label: a.textContent.trim() })));
   if (!brand || links.length < 2) return;
   window.__navMenu = true;

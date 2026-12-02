@@ -1,3 +1,4 @@
+import { navLinks } from "../nav";
 import { FOOTER_HTML } from "../footer";
 
 // Body markup for /terms, lifted from em-creative-studio-terms.html.
@@ -23,15 +24,7 @@ export const HTML = `<svg width="0" height="0" style="position:absolute" aria-hi
   <div class="nav-pill">
     <a class="brand" href="/"><img src="/images/logo-em.svg" alt="The EM Creative Studio" width="2000" height="2000"></a>
     <div class="nav-collapse">
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/services">Services</a>
-        <a href="/about">About</a>
-        <a href="/packages">Packages</a>
-        <a href="/work">Work</a>
-        <a href="/blog">Blog</a>
-        <a href="/testimonials">Testimonials</a>
-        <a href="/contact">Contact</a>
-      </nav>
+      ${navLinks()}
     </div>
     <div class="nav-collapse">
       <a class="btn btn--dark" href="/contact">

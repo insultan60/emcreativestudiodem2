@@ -1,3 +1,4 @@
+import { navLinks } from "./nav";
 import { FOOTER_HTML } from "./footer";
 import { TEMPLATES } from "@/lib/templates";
 import { INDUSTRY_LINKS } from "@/lib/details";
@@ -66,15 +67,7 @@ export const SITE_BODY_HTML = `
   <div class="nav-pill">
     <a class="brand" href="#top" data-hot><img src="/images/logo-em.svg" alt="EM Creative Studio" width="2000" height="2000"></a>
     <div class="nav-collapse">
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/services" data-hot>Services</a>
-        <a href="/about" data-hot>About</a>
-        <a href="/packages" data-hot>Packages</a>
-        <a href="/work" data-hot>Work</a>
-        <a href="/blog" data-hot>Blog</a>
-        <a href="/testimonials" data-hot>Testimonials</a>
-        <a href="/contact" data-hot>Contact</a>
-      </nav>
+      ${navLinks()}
     </div>
     <div class="nav-collapse">
       <a class="btn btn--dark" href="/contact" data-hot>
@@ -307,6 +300,28 @@ export const SITE_BODY_HTML = `
 </section>
 </div><!-- /.atmos -->
 
+<!-- ========================== BOLD INTRO ========================= -->
+<!-- Straight after the first screen: what the studio sells, in one line,
+     then the two figures the stats section also carries (keep in step). -->
+<section class="bx-intro">
+  <div class="wrap bx-intro__row">
+    <div>
+      <h2 class="bx-intro__hl" data-rise>We build marketing that grows your business.</h2>
+      <a class="btn btn--dark" href="/contact#book" data-hot>Book a call <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+    </div>
+    <div>
+      <p class="bx-intro__txt" data-rise>EM Creative Studio is a full-service marketing studio in Los Angeles. We run your social media, create your content, manage your ads and send your emails, all under one brand, so you can get back to running the business.</p>
+      <div class="bx-intro__stats" data-rise>
+        <div><b>98%</b><span>Client retention</span></div>
+        <div><b>7 yrs</b><span>Marketing in LA</span></div>
+        <div><b>6</b><span>Services, one team</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
 
 <!-- ===================== MARQUEE ===================== -->
 <!-- Two quiet rows running in opposite directions: what the studio does,
@@ -335,14 +350,14 @@ export const SITE_BODY_HTML = `
         <div class="card__top"><span class="card__no">01 / Social</span><div class="card__mark"></div></div>
         <div>
           <h3 class="card__ttl">Social Media Management</h3>
-          <p class="card__body">Content planning, posting, captions, hashtag strategy, and engagement that grows your following organically.</p>
+          <p class="card__body">We plan, create and post for you, then reply to comments, so your feed stays active and your following keeps growing.</p>
         </div>
       </article>
       <article class="card" data-i="1">
         <div class="card__top"><span class="card__no">02 / Brand</span><div class="card__mark"></div></div>
         <div>
           <h3 class="card__ttl">Branding &amp; Strategy</h3>
-          <p class="card__body">Website development, personal brand positioning, growth strategy, and monthly reporting.</p>
+          <p class="card__body">A clear look, voice and plan, so every post, ad and flyer feels unmistakably yours.</p>
         </div>
       </article>
       <article class="card" data-i="2">
@@ -370,7 +385,7 @@ export const SITE_BODY_HTML = `
         <div class="card__top"><span class="card__no">06 / Ads</span><div class="card__mark"></div></div>
         <div>
           <h3 class="card__ttl">Digital Advertising</h3>
-          <p class="card__body">Meta, Google and programmatic campaigns tracked against real ROI, with creative refreshed every fortnight.</p>
+          <p class="card__body">Meta and Google ads aimed at the right people, tracked to real enquiries, with fresh creative every two weeks.</p>
         </div>
       </article>
     </div>
@@ -380,7 +395,7 @@ export const SITE_BODY_HTML = `
         <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
         What we do
       </span>
-      <h2 class="h2" data-rise>Six disciplines, <span class="tint">one studio</span></h2>
+      <h2 class="h2" data-rise>All your marketing, <span class="tint">one studio</span></h2>
       <p class="lede" data-rise style="margin-top:18px">
         Most agencies hand you a channel. We run your whole marketing: social, content, email, ads and
         print, under one brand, so every post, campaign and listing launch says the same thing.
@@ -476,7 +491,7 @@ export const SITE_BODY_HTML = `
           <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
           How it runs
         </span>
-        <h2 class="h2" data-rise>Four steps. No mystery.</h2>
+        <h2 class="h2" data-rise>Four simple steps. No guesswork.</h2>
       </div>
       <p class="lede" data-rise>Every engagement follows the same spine, whether it is a social launch, an ad campaign or a full rebrand.</p>
     </div>
@@ -486,35 +501,35 @@ export const SITE_BODY_HTML = `
         <div class="step__no">01</div>
         <div>
           <h3 class="step__ttl">Listen, then audit.</h3>
-          <p class="step__body">A 90-minute session with whoever actually owns the revenue. Then we pull the numbers: rankings, page speed, funnel drop-off, and what your three closest competitors are doing better than you.</p>
-          <ul class="step__tags"><li>Discovery call</li><li>Technical audit</li><li>Competitor teardown</li></ul>
+          <p class="step__body">We start with a real conversation about your business, your clients and your goals. Then we look at what is working today: your social, your ads, your reviews, and what your closest competitors are doing well.</p>
+          <ul class="step__tags"><li>Discovery call</li><li>Marketing audit</li><li>Competitor review</li></ul>
         </div>
         <div class="step__art"><img src="/images/steps/listen.webp" alt="Five people gathered around a laptop in the studio, working through an audit together" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;"></div>
       </article>
       <article class="step">
         <div class="step__no">02</div>
         <div>
-          <h3 class="step__ttl">Draw the direction.</h3>
-          <p class="step__body">One direction, presented properly, with the reasoning attached. You will see type, colour, motion and two key screens before a single line of production code exists.</p>
-          <ul class="step__tags"><li>Art direction</li><li>Key screens</li><li>Copy platform</li></ul>
+          <h3 class="step__ttl">Set the direction.</h3>
+          <p class="step__body">One clear plan, with the reasoning behind it: who we are speaking to, what we will say, which channels carry it, and how your brand should look and sound everywhere.</p>
+          <ul class="step__tags"><li>Brand voice</li><li>Content plan</li><li>Channel mix</li></ul>
         </div>
         <div class="step__art"><img src="/images/steps/direction.webp" alt="A tablet showing the art direction beside a notebook, camera and printed moodboard cards" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;"></div>
       </article>
       <article class="step">
         <div class="step__no">03</div>
         <div>
-          <h3 class="step__ttl">Build it properly.</h3>
-          <p class="step__body">Accessible markup, real performance budgets, schema on every template, and a CMS your team can edit on a Tuesday afternoon without calling us.</p>
-          <ul class="step__tags"><li>Design system</li><li>Build &amp; QA</li><li>Analytics</li></ul>
+          <h3 class="step__ttl">Create and launch.</h3>
+          <p class="step__body">We shoot, write, design and schedule. Posts, reels, emails, ads and print go out on a calendar you can see, all looking and sounding like one brand.</p>
+          <ul class="step__tags"><li>Content shoots</li><li>Campaign launch</li><li>Publishing calendar</li></ul>
         </div>
         <div class="step__art"><img src="/images/steps/build.webp" alt="A build desk: an analytics dashboard on a laptop, a scoped-out build checklist and wireframes" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;"></div>
       </article>
       <article class="step">
         <div class="step__no">04</div>
         <div>
-          <h3 class="step__ttl">Then keep the pressure on.</h3>
-          <p class="step__body">Launch is the start. Monthly content, technical SEO upkeep, paid creative and a plain-English report that tells you what moved and what we are doing about it.</p>
-          <ul class="step__tags"><li>Monthly content</li><li>Search upkeep</li><li>Revenue report</li></ul>
+          <h3 class="step__ttl">Then keep the momentum.</h3>
+          <p class="step__body">Launch is only the beginning. Every month we refresh the content, fine-tune the ads and send a plain-English report: what worked, what did not, and what comes next.</p>
+          <ul class="step__tags"><li>Monthly content</li><li>Ad management</li><li>Monthly report</li></ul>
         </div>
         <div class="step__art"><img src="/images/steps/measure.webp" alt="A laptop on a studio desk showing a month of rising website traffic, with visits, new users and conversions below the graph" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;"></div>
       </article>
@@ -528,8 +543,8 @@ export const SITE_BODY_HTML = `
 <section class="sec" id="quiz" style="padding-block:clamp(60px,9vh,110px);">
   <div class="wrap" style="text-align:center;">
     <span class="eyebrow" style="margin-bottom:14px;">Quick Assessment</span>
-    <h2 class="h2" style="font-family:var(--serif,Georgia,serif);font-weight:400;font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.02em;text-align:center;max-width:none;margin-left:auto;margin-right:auto;">Find Your Perfect Package</h2>
-    <p class="lede" style="margin:12px auto 0;max-width:48ch;opacity:.6;">Answer a few quick questions and we'll recommend the ideal marketing plan for your business.</p>
+    <h2 class="h2" style="font-family:var(--serif,Georgia,serif);font-weight:400;font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.02em;text-align:center;max-width:none;margin-left:auto;margin-right:auto;">Find the Right Plan for You</h2>
+    <p class="lede" style="margin:12px auto 0;max-width:48ch;opacity:.6;">Answer three quick questions and we'll suggest the marketing plan that fits your business best.</p>
 
     <div id="quizCard" style="max-width:860px;margin:clamp(32px,5vh,56px) auto 0;background:rgba(214,198,180,.18);border-radius:var(--r-lg);padding:clamp(32px,4.5vw,56px);text-align:left;transition:opacity 200ms ease,transform 200ms ease;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -692,7 +707,7 @@ export const SITE_BODY_HTML = `
         </span>
         <h2 class="h2" data-rise>Not every brand needs the same reach</h2>
       </div>
-      <p class="lede" data-rise>Retainers start after the build. Every tier includes the reporting, because guessing is expensive.</p>
+      <p class="lede" data-rise>Monthly marketing plans, sized to how far you want to reach. Every plan includes a monthly report, so you always know what is working.</p>
     </div>
 
     <div class="packs" id="packs" data-rise>
@@ -753,7 +768,7 @@ export const SITE_BODY_HTML = `
     </div>
 
     <div class="packs-cta" data-rise>
-      <p class="packs-cta__txt">Not sure which tier fits? We&rsquo;ll look at your site first &mdash; free, no pitch.</p>
+      <p class="packs-cta__txt">Not sure which tier fits? We&rsquo;ll review your marketing first &mdash; free, with no sales pitch.</p>
       <a class="btn btn--dark packs-cta__btn" href="/contact">Get a free evaluation <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
     </div>
   </div>

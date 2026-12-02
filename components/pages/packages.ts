@@ -1,3 +1,4 @@
+import { navLinks } from "../nav";
 import { FOOTER_HTML } from "../footer";
 
 // Body markup for /packages, lifted from em-creative-studio-packages_6.html.
@@ -27,15 +28,7 @@ export const HTML = `<svg width="0" height="0" style="position:absolute" aria-hi
   <div class="nav-pill">
     <a class="brand" href="/"><img src="/images/logo-em.svg" alt="The EM Creative Studio" width="2000" height="2000"></a>
     <div class="nav-collapse">
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/services">Services</a>
-        <a href="/about">About</a>
-        <a href="/packages" aria-current="page">Packages</a>
-        <a href="/work">Work</a>
-        <a href="/blog">Blog</a>
-        <a href="/testimonials">Testimonials</a>
-        <a href="/contact">Contact</a>
-      </nav>
+      ${navLinks("/packages")}
     </div>
     <div class="nav-collapse">
       <a class="btn btn--dark" href="/contact">
@@ -209,36 +202,64 @@ export const HTML = `<svg width="0" height="0" style="position:absolute" aria-hi
       <p class="lede" data-rise>Every add-on layers onto any tier, no need to jump a package just for one thing.</p>
     </div>
 
-    <div class="addons__grid">
-      <div class="addon-card" data-rise>
-        <span class="addon-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-camera"/></svg></span>
-        <h4>Extra Content Shoot</h4>
-        <p>A second on-site shoot for listings, lifestyle, or team content beyond your tier's monthly cadence.</p>
+    <div class="addx-wrap">
+      <div class="addx-row" data-rise>
+        <button class="addx" type="button" aria-expanded="true">
+          <div class="addx__head"><span class="addx__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-camera"/></svg></span><span class="addx__tag">Content</span></div>
+          <h3 class="addx__name">Extra Content Shoot</h3>
+          <p class="addx__hint">Tap to see details</p>
+          <div class="addx__reveal"><div class="addx__in">
+            <p class="addx__txt">A second on-site shoot for listings, lifestyle, or team content beyond your tier's monthly cadence.</p>
+            <a class="btn btn--dark" href="/contact">Add to my plan <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          </div></div>
+        </button>
+        <button class="addx" type="button" aria-expanded="false">
+          <div class="addx__head"><span class="addx__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-bolt"/></svg></span><span class="addx__tag">Speed</span></div>
+          <h3 class="addx__name">Rush Turnaround</h3>
+          <p class="addx__hint">Tap to see details</p>
+          <div class="addx__reveal"><div class="addx__in">
+            <p class="addx__txt">Move a deliverable to the front of the queue when a listing or launch cannot wait.</p>
+            <a class="btn btn--dark" href="/contact">Add to my plan <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          </div></div>
+        </button>
+        <button class="addx" type="button" aria-expanded="false">
+          <div class="addx__head"><span class="addx__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-layout"/></svg></span><span class="addx__tag">Web</span></div>
+          <h3 class="addx__name">Landing Page Sprint</h3>
+          <p class="addx__hint">Tap to see details</p>
+          <div class="addx__reveal"><div class="addx__in">
+            <p class="addx__txt">A dedicated page for a single listing, launch, or campaign, live within a week.</p>
+            <a class="btn btn--dark" href="/contact">Add to my plan <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          </div></div>
+        </button>
       </div>
-      <div class="addon-card" data-rise>
-        <span class="addon-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-bolt"/></svg></span>
-        <h4>Rush Turnaround</h4>
-        <p>Move a deliverable to the front of the queue when a listing or launch cannot wait.</p>
-      </div>
-      <div class="addon-card" data-rise>
-        <span class="addon-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-layout"/></svg></span>
-        <h4>Landing Page Sprint</h4>
-        <p>A dedicated page for a single listing, launch, or campaign, live within a week.</p>
-      </div>
-      <div class="addon-card" data-rise>
-        <span class="addon-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-ads"/></svg></span>
-        <h4>Additional Ad Spend Management</h4>
-        <p>More budget under active management across Meta, Google, or TikTok.</p>
-      </div>
-      <div class="addon-card" data-rise>
-        <span class="addon-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-brand"/></svg></span>
-        <h4>Brand Refresh Sprint</h4>
-        <p>A focused pass on your visual identity and templates, without a full rebrand.</p>
-      </div>
-      <div class="addon-card" data-rise>
-        <span class="addon-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-clock"/></svg></span>
-        <h4>Extra Strategist Hours</h4>
-        <p>Add direct planning time beyond your tier's standard cadence.</p>
+      <div class="addx-row" data-rise>
+        <button class="addx" type="button" aria-expanded="true">
+          <div class="addx__head"><span class="addx__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-ads"/></svg></span><span class="addx__tag">Ads</span></div>
+          <h3 class="addx__name">Additional Ad Spend Management</h3>
+          <p class="addx__hint">Tap to see details</p>
+          <div class="addx__reveal"><div class="addx__in">
+            <p class="addx__txt">More budget under active management across Meta, Google, or TikTok.</p>
+            <a class="btn btn--dark" href="/contact">Add to my plan <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          </div></div>
+        </button>
+        <button class="addx" type="button" aria-expanded="false">
+          <div class="addx__head"><span class="addx__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-brand"/></svg></span><span class="addx__tag">Brand</span></div>
+          <h3 class="addx__name">Brand Refresh Sprint</h3>
+          <p class="addx__hint">Tap to see details</p>
+          <div class="addx__reveal"><div class="addx__in">
+            <p class="addx__txt">A focused pass on your visual identity and templates, without a full rebrand.</p>
+            <a class="btn btn--dark" href="/contact">Add to my plan <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          </div></div>
+        </button>
+        <button class="addx" type="button" aria-expanded="false">
+          <div class="addx__head"><span class="addx__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-clock"/></svg></span><span class="addx__tag">Strategy</span></div>
+          <h3 class="addx__name">Extra Strategist Hours</h3>
+          <p class="addx__hint">Tap to see details</p>
+          <div class="addx__reveal"><div class="addx__in">
+            <p class="addx__txt">Add direct planning time beyond your tier's standard cadence.</p>
+            <a class="btn btn--dark" href="/contact">Add to my plan <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          </div></div>
+        </button>
       </div>
     </div>
   </div>

@@ -1,3 +1,4 @@
+import { navLinks } from "../nav";
 import { FOOTER_HTML } from "../footer";
 
 // Body markup for /blog, lifted from em-creative-studio-blog_2.html.
@@ -21,15 +22,7 @@ export const HTML = `<svg width="0" height="0" style="position:absolute" aria-hi
   <div class="nav-pill">
     <a class="brand" href="/"><img src="/images/logo-em.svg" alt="The EM Creative Studio" width="2000" height="2000"></a>
     <div class="nav-collapse">
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/services">Services</a>
-        <a href="/about">About</a>
-        <a href="/packages">Packages</a>
-        <a href="/work">Work</a>
-        <a href="/blog" aria-current="page">Blog</a>
-        <a href="/testimonials">Testimonials</a>
-        <a href="/contact">Contact</a>
-      </nav>
+      ${navLinks("/about")}
     </div>
     <div class="nav-collapse">
       <a class="btn btn--dark" href="/contact">
@@ -124,80 +117,80 @@ export const HTML = `<svg width="0" height="0" style="position:absolute" aria-hi
 
     <div class="post-grid">
       <article class="post-card" data-cat="branding" data-rise>
-        <a class="post-card__media" href="#" tabindex="-1">
+        <div class="post-card__media">
           <img src="/images/stock/branding.webp" alt="Brand identity moodboard with swatches and type samples" loading="lazy" decoding="async">
           <span class="post-card__cat">Branding</span>
-        </a>
+        </div>
         <div class="post-card__body">
-          <h3 class="post-card__ttl"><a href="#">Why your brand voice should sound like you, not every other agent</a></h3>
+          <h3 class="post-card__ttl">Why your brand voice should sound like you, not every other agent</h3>
           <p class="post-card__excerpt">The fastest way to blend into a crowded market is to sound like everyone in it. A framework for finding the two or three words that are actually yours.</p>
           <div class="post-card__meta"><span class="post-card__avatar"><img src="/images/people/serious-4684970.jpg" alt="Jordan Reyes" loading="lazy" decoding="async"></span> Jordan Reyes &middot; 5 min read</div>
-          <a class="post-card__link" href="#">Read more <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          <span class="post-card__link" aria-disabled="true">Coming soon</span>
         </div>
       </article>
 
       <article class="post-card" data-cat="social" data-rise>
-        <a class="post-card__media" href="#" tabindex="-1">
+        <div class="post-card__media">
           <img src="/images/stock/social-media.webp" alt="Smartphone showing a folder of social media apps" loading="lazy" decoding="async">
           <span class="post-card__cat">Social Media</span>
-        </a>
+        </div>
         <div class="post-card__body">
-          <h3 class="post-card__ttl"><a href="#">The algorithm doesn&rsquo;t care about your aesthetic</a></h3>
+          <h3 class="post-card__ttl">The algorithm doesn&rsquo;t care about your aesthetic</h3>
           <p class="post-card__excerpt">Here is what it actually rewards: watch time, saves, and shares, in that order. A practical look at what to change first.</p>
           <div class="post-card__meta"><span class="post-card__avatar"><img src="/images/people/man-6158647.jpg" alt="Amir Khoury" loading="lazy" decoding="async"></span> Amir Khoury &middot; 4 min read</div>
-          <a class="post-card__link" href="#">Read more <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          <span class="post-card__link" aria-disabled="true">Coming soon</span>
         </div>
       </article>
 
       <article class="post-card" data-cat="seo" data-rise>
-        <a class="post-card__media" href="#" tabindex="-1">
+        <div class="post-card__media">
           <img src="/images/stock/analytics.webp" alt="Analytics dashboard showing search traffic data" loading="lazy" decoding="async">
           <span class="post-card__cat">SEO</span>
-        </a>
+        </div>
         <div class="post-card__body">
-          <h3 class="post-card__ttl"><a href="#">Local SEO for agents: ranking when buyers search &ldquo;near me&rdquo;</a></h3>
+          <h3 class="post-card__ttl">Local SEO for agents: ranking when buyers search &ldquo;near me&rdquo;</h3>
           <p class="post-card__excerpt">Three technical fixes and one content habit that moved four of our clients onto page one for their neighborhood terms.</p>
           <div class="post-card__meta"><span class="post-card__avatar"><img src="/images/people/woman-6125789.jpg" alt="Sofia Park" loading="lazy" decoding="async"></span> Sofia Park &middot; 7 min read</div>
-          <a class="post-card__link" href="#">Read more <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          <span class="post-card__link" aria-disabled="true">Coming soon</span>
         </div>
       </article>
 
       <article class="post-card" data-cat="email" data-rise>
-        <a class="post-card__media" href="#" tabindex="-1">
+        <div class="post-card__media">
           <img src="/images/stock/email.webp" alt="Mail app icon with a new message badge" loading="lazy" decoding="async">
           <span class="post-card__cat">Email &amp; CRM</span>
-        </a>
+        </div>
         <div class="post-card__body">
-          <h3 class="post-card__ttl"><a href="#">Open house follow-ups that actually get replies</a></h3>
+          <h3 class="post-card__ttl">Open house follow-ups that actually get replies</h3>
           <p class="post-card__excerpt">The five-email sequence we send within an hour of every showing, and why the second email outperforms the first.</p>
           <div class="post-card__meta"><span class="post-card__avatar"><img src="/images/people/woman-6125218.jpg" alt="Maya Chen" loading="lazy" decoding="async"></span> Maya Chen &middot; 5 min read</div>
-          <a class="post-card__link" href="#">Read more <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          <span class="post-card__link" aria-disabled="true">Coming soon</span>
         </div>
       </article>
 
       <article class="post-card" data-cat="web" data-rise>
-        <a class="post-card__media" href="#" tabindex="-1">
+        <div class="post-card__media">
           <img src="/images/stock/web-design.webp" alt="Website design layout displayed on a monitor" loading="lazy" decoding="async">
           <span class="post-card__cat">Web Design</span>
-        </a>
+        </div>
         <div class="post-card__body">
-          <h3 class="post-card__ttl"><a href="#">What makes a listing site convert, beyond pretty photos</a></h3>
+          <h3 class="post-card__ttl">What makes a listing site convert, beyond pretty photos</h3>
           <p class="post-card__excerpt">Load speed, form placement, and one map widget decision that quietly kills mobile leads on half the sites we audit.</p>
           <div class="post-card__meta"><span class="post-card__avatar"><img src="/images/people/man-537136.jpg" alt="Devon Lee" loading="lazy" decoding="async"></span> Devon Lee &middot; 6 min read</div>
-          <a class="post-card__link" href="#">Read more <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          <span class="post-card__link" aria-disabled="true">Coming soon</span>
         </div>
       </article>
 
       <article class="post-card" data-cat="print" data-rise>
-        <a class="post-card__media" href="#" tabindex="-1">
+        <div class="post-card__media">
           <img src="/images/stock/print.webp" alt="Offset printing press running a print job" loading="lazy" decoding="async">
           <span class="post-card__cat">Print</span>
-        </a>
+        </div>
         <div class="post-card__body">
-          <h3 class="post-card__ttl"><a href="#">Print isn&rsquo;t dead: when a postcard still beats a boosted post</a></h3>
+          <h3 class="post-card__ttl">Print isn&rsquo;t dead: when a postcard still beats a boosted post</h3>
           <p class="post-card__excerpt">Farming a ten-block radius? The math on direct mail versus paid social, run on three actual campaigns.</p>
           <div class="post-card__meta"><span class="post-card__avatar"><img src="/images/people/man-6158647.jpg" alt="Amir Khoury" loading="lazy" decoding="async"></span> Amir Khoury &middot; 4 min read</div>
-          <a class="post-card__link" href="#">Read more <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          <span class="post-card__link" aria-disabled="true">Coming soon</span>
         </div>
       </article>
     </div>

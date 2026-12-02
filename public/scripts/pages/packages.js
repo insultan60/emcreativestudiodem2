@@ -73,3 +73,12 @@ faqs.forEach(item => {
 });
 
 })();
+
+/* add-ons: one open card per row, same as the tier row */
+document.querySelectorAll('.addx-row').forEach(row => {
+  const cards = [...row.querySelectorAll('.addx')];
+  cards.forEach(c => c.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    cards.forEach(q => q.setAttribute('aria-expanded', String(q === c)));
+  }));
+});
