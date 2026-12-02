@@ -58,7 +58,8 @@ const packs = [...document.querySelectorAll('.pack')];
 packs.forEach(p => {
   const open = () => packs.forEach(q => q.setAttribute('aria-expanded', String(q === p)));
   p.addEventListener('click', open);
-  if (FINE) p.addEventListener('pointerenter', open);
+  /* click only: in the carousel a side card slides under the pointer, so
+     opening on hover set off a loop of cards swapping in and out */
 });
 
 /* faq accordion — one open at a time */

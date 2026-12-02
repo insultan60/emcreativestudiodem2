@@ -25,19 +25,26 @@ const marqueeSet = (links: { name: string; href: string }[], dup = false) =>
 
 // Home page teaser cards for /templates, one per entry in lib/templates.ts.
 const TEMPLATE_CARDS = TEMPLATES.map(
-  (t) => `
-      <a class="tplh" href="/templates/${t.slug}" data-rise data-hot>
+  (t, i) => `
+      <a class="tplh" href="/templates/${t.slug}" data-rise data-hot style="--d:${i}">
         <div class="tplh__browser">
-          <div class="tplh__chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="tplh__chrome" aria-hidden="true"><i></i><i></i><i></i><span class="tplh__url">${t.slug}.emstudio.site</span></div>
           <div class="tplh__screen">
+            <span class="tplh__peek" aria-hidden="true">Scrolling through ${t.name}&hellip;</span>
             <img src="/images/templates/${t.slug}.jpg" alt="${t.name} website template, desktop home page" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="tplh__body">
-          <span class="tplh__fit">${t.fit}</span>
-          <h3 class="tplh__name">${t.name}</h3>
-          <span class="tplh__swatches" aria-hidden="true">${t.palette.map((c) => `<i style="background:${c}"></i>`).join("")}</span>
-          <span class="tplh__go">Preview live <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></span>
+          <div class="tplh__row">
+            <div>
+              <h3 class="tplh__name">${t.name}</h3>
+              <div class="tplh__meta">
+                <span class="tplh__fit">${t.fit}</span>
+                <span class="tplh__swatches" aria-hidden="true">${t.palette.map((c) => `<i style="background:${c}"></i>`).join("")}</span>
+              </div>
+            </div>
+            <span class="tplh__go" aria-label="Preview live"><svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></span>
+          </div>
         </div>
       </a>`,
 ).join("");
@@ -300,25 +307,41 @@ export const SITE_BODY_HTML = `
 </section>
 </div><!-- /.atmos -->
 
-<!-- ========================== BOLD INTRO ========================= -->
-<!-- Straight after the first screen: what the studio sells, in one line,
-     then the two figures the stats section also carries (keep in step). -->
-<section class="bx-intro">
-  <div class="wrap bx-intro__row">
-    <div>
-      <h2 class="bx-intro__hl" data-rise>We build marketing that grows your business.</h2>
-      <a class="btn btn--dark" href="/contact#book" data-hot>Book a call <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
-    </div>
-    <div>
-      <p class="bx-intro__txt" data-rise>EM Creative Studio is a full-service marketing studio in Los Angeles. We run your social media, create your content, manage your ads and send your emails, all under one brand, so you can get back to running the business.</p>
-      <div class="bx-intro__stats" data-rise>
-        <div><b>98%</b><span>Client retention</span></div>
-        <div><b>7 yrs</b><span>Marketing in LA</span></div>
-        <div><b>6</b><span>Services, one team</span></div>
+<!-- ========================== EDITORIAL INTRO =========================
+     Straight after the first screen. A split spread: on the left small
+     mono-type facts over a huge wordmark; on the right the promise in caps
+     over an image panel with the headline figures. No data-rise here, so
+     nothing waits on the scroll observer and nothing can sit blank. The
+     figures match the hero and stats sections; keep them in step. -->
+<div class="ed-track">
+<section class="ed-intro" aria-labelledby="edIntroTitle">
+  <div class="ed-intro__left">
+    <div class="ed-intro__meta">
+      <p class="ed-mono ed-intro__est">EST <span aria-hidden="true"></span> 2019</p>
+      <div class="ed-intro__notes">
+        <p class="ed-mono">Full-service marketing<br>studio, Los Angeles</p>
+        <p class="ed-mono">We run your social, content,<br>ads and email under one<br>brand, so you can get back<br>to running the business</p>
       </div>
+    </div>
+    <p class="ed-intro__mark" aria-hidden="true">EM<br>STUDIO<sup>&copy;</sup></p>
+    <a class="ed-intro__cta" href="/contact#book" data-hot>
+      <span class="ed-mono">(book a call)</span>
+      <span class="ed-intro__line" aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="ed-intro__right">
+    <h2 class="ed-intro__hl" id="edIntroTitle">We build marketing that grows your business</h2>
+    <div class="ed-intro__panel">
+      <img src="/images/steps/listen.webp" alt="The EM Creative Studio team planning a client campaign around a laptop" loading="lazy" decoding="async">
+      <ul class="ed-intro__stats">
+        <li><b>98%</b><span class="ed-mono">client retention</span></li>
+        <li><b>7 yrs</b><span class="ed-mono">marketing in LA</span></li>
+        <li><b>6</b><span class="ed-mono">services, one team</span></li>
+      </ul>
     </div>
   </div>
 </section>
+</div>
 
 
 
@@ -428,59 +451,34 @@ export const SITE_BODY_HTML = `
      The frame opens rather than fades. It rides the same [data-rise] observer
      as the rest of the page, so there is no second IntersectionObserver here;
      the class arrives the same way, and the stylesheet reads it differently. -->
-<section class="sec showreel" id="showreel" data-scroll-open>
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow" data-rise>
-          <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
-          The reel
-        </span>
-        <h2 class="h2" data-rise>See how it <span class="tint">feels</span>.</h2>
-      </div>
-      <p class="lede" data-rise>A minute of the studio at work &mdash; shoots, builds and campaigns from the past year, cut together. It has sound.</p>
-    </div>
+<section class="sec reel" id="showreel">
+  <div class="wrap reel__wrap">
+    <span class="eyebrow">
+      <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
+      The reel
+    </span>
+    <h2 class="h2 reel__ttl">See our work in action.</h2>
+    <p class="lede reel__lede">A minute of the studio at work: shoots, campaigns and launches from the past year. Tap the circle to watch, with sound.</p>
 
-  </div>
-
-  <!-- Same pinned open-out as the hero plate: the stage is sticky inside a
-       track taller than the viewport, so the scroll distance is what widens
-       the frame while the frame itself never moves. scripts/shot.js writes
-       --sp here; every visual below is a function of it. -->
-  <div class="showreel__track" data-scroll-track>
-    <div class="showreel__stage">
-      <div class="showreel__frame" id="showreelFrame">
-        <!-- muted + loop because autoplay is only permitted muted; the sound
-             is offered back by the chip below. No autoplay attribute: that
-             would start the 26 MB fetch on page load and undo preload="none".
-             showreel.js calls play() when the section is actually on screen. -->
-        <video class="showreel__video" id="showreelVideo"
-               preload="none" playsinline controls muted loop
-               src="/video/em-website.mp4"></video>
-        <button class="showreel__sound" type="button" id="showreelSound" hidden>
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"
-               fill="none" stroke="currentColor" stroke-width="1.8"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5 6 9H2v6h4l5 4z"/><path d="M23 9l-6 6M17 9l6 6"/>
-          </svg>
-          <span>Sound off</span>
-        </button>
-        <button class="showreel__cover" type="button" id="showreelPlay">
-          <!-- --i is each item's place in the stagger; the ramp that reads it
-               lives in globals.css, the same shape the hero lede uses. -->
-          <span class="showreel__mark" style="--i:0" aria-hidden="true">
-            <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
-          </span>
-          <span class="showreel__play" style="--i:1" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-          </span>
-          <span class="showreel__label" style="--i:2">Watch the reel</span>
-          <span class="showreel__meta" style="--i:3">Sound on</span>
-        </button>
-      </div>
-    </div>
+    <!-- Floating bubble: a silent preview that starts once it is on screen
+         (preload="none" until then, so the 26 MB film costs nothing on load).
+         Clicking grows it into a full-screen player (scripts/reelBubble.js). -->
+    <button class="reel__bubble" type="button" id="reelBubble" aria-label="Play the studio reel" aria-haspopup="dialog">
+      <video class="reel__preview" id="reelPreview" muted loop playsinline preload="none" poster="/images/shot-still-sm.webp" src="/video/em-website.mp4"></video>
+      <svg class="reel__ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="reelCircle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+        <text><textPath href="#reelCircle">WATCH THE REEL &#8226; WATCH THE REEL &#8226; WATCH THE REEL &#8226; </textPath></text>
+      </svg>
+      <span class="reel__halo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="reel__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+    </button>
   </div>
 </section>
+
+<div class="reel-modal" id="reelModal" role="dialog" aria-modal="true" aria-label="Studio reel" hidden>
+  <video class="reel-modal__video" id="reelFull" controls playsinline preload="none" poster="/images/shot-still.webp" src="/video/em-website.mp4"></video>
+  <button class="reel-modal__close" type="button" id="reelClose" aria-label="Close the reel"><span></span><span></span></button>
+</div>
 
 <!-- =========================== PROCESS ========================= -->
 <section class="sec process" id="process">
@@ -705,7 +703,8 @@ export const SITE_BODY_HTML = `
           <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
           Ways to work together
         </span>
-        <h2 class="h2" data-rise>Not every brand needs the same reach</h2>
+        <h2 class="h2" data-rise>Marketing Packages</h2>
+        <p class="sec-sub" data-rise>Not every brand needs the same reach.</p>
       </div>
       <p class="lede" data-rise>Monthly marketing plans, sized to how far you want to reach. Every plan includes a monthly report, so you always know what is working.</p>
     </div>
@@ -714,61 +713,68 @@ export const SITE_BODY_HTML = `
       <button class="pack" type="button" aria-expanded="false" data-hot>
         <div class="pack__head">
           <h3 class="pack__name">Essentials</h3>
-          <span class="pack__tag">Getting found</span>
+          <span class="pack__tag">Get found</span>
         </div>
+        <p class="pack__sum">The foundation: show up when local clients search, and stay polished month after month.</p>
         <p class="pack__hint">Pricing on request</p>
         <div class="pack__reveal">
           <div class="pack__revealIn">
             <ul class="pack__list">
-              <li>Technical SEO and local listings</li>
-              <li>Two content pieces a month</li>
-              <li>Quarterly design refresh</li>
-              <li>Monthly revenue report</li>
-            </ul>          <a class="btn btn--paper" href="/contact">Start here <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+              <li>Local SEO and Google listings, set up and kept current</li>
+              <li>Two fresh pieces of content every month</li>
+              <li>A design refresh every quarter</li>
+              <li>A clear monthly report on what it brought in</li>
+            </ul>
+            <p class="pack__best"><strong>Ideal for</strong> solo agents and small teams laying the groundwork</p>
+            <a class="btn btn--paper" href="/contact">Start with Essentials <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
           </div>
         </div>
       </button>
-
       <button class="pack" type="button" aria-expanded="true" data-hot>
         <div class="pack__head">
           <h3 class="pack__name">Signature</h3>
-          <span class="pack__tag">Most chosen</span>
+          <span class="pack__tag">Most popular</span>
         </div>
+        <p class="pack__sum">Everything in Essentials, plus the ads and content that keep your name in front of buyers.</p>
         <p class="pack__hint">Pricing on request</p>
         <div class="pack__reveal">
           <div class="pack__revealIn">
             <ul class="pack__list">
               <li>Everything in Essentials</li>
-              <li>Paid social and search, managed</li>
-              <li>Monthly content shoot</li>
-              <li>Landing pages on request</li>
-              <li>A strategist on standing call</li>
-            </ul>          <a class="btn btn--dark" href="/contact">Start here <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+              <li>Social and Google ads, fully managed</li>
+              <li>A professional content shoot every month</li>
+              <li>Landing pages whenever a launch needs one</li>
+              <li>Your own strategist, a call away</li>
+            </ul>
+            <p class="pack__best"><strong>Ideal for</strong> growing teams ready to add paid reach to organic growth</p>
+            <a class="btn btn--dark" href="/contact">Start with Signature <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
           </div>
         </div>
       </button>
-
       <button class="pack" type="button" aria-expanded="false" data-hot>
         <div class="pack__head">
           <h3 class="pack__name">Bespoke</h3>
-          <span class="pack__tag">Full studio</span>
+          <span class="pack__tag">Your full studio</span>
         </div>
+        <p class="pack__sum">A complete marketing department: brand, website and campaigns, run by one dedicated team.</p>
         <p class="pack__hint">Pricing on request</p>
         <div class="pack__reveal">
           <div class="pack__revealIn">
             <ul class="pack__list">
-              <li>Full rebrand and site build</li>
-              <li>Multi-market campaign work</li>
-              <li>Dedicated studio team</li>
-              <li>Weekly working sessions</li>
-            </ul>          <a class="btn btn--dark" href="/contact">Talk to us <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+              <li>A full rebrand and a new website</li>
+              <li>Campaigns across every market you serve</li>
+              <li>A dedicated studio team</li>
+              <li>Weekly working sessions with you</li>
+            </ul>
+            <p class="pack__best"><strong>Ideal for</strong> brokerages and multi-market teams that need a partner, not a vendor</p>
+            <a class="btn btn--dark" href="/contact">Let&rsquo;s talk <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
           </div>
         </div>
       </button>
     </div>
 
     <div class="packs-cta" data-rise>
-      <p class="packs-cta__txt">Not sure which tier fits? We&rsquo;ll review your marketing first &mdash; free, with no sales pitch.</p>
+      <p class="packs-cta__txt">Not sure which plan is right for you? We&rsquo;ll review your marketing for free and recommend one, with no sales pitch.</p>
       <a class="btn btn--dark packs-cta__btn" href="/contact">Get a free evaluation <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
     </div>
   </div>
@@ -787,60 +793,74 @@ export const SITE_BODY_HTML = `
           <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
           Search &middot; SEO plans
         </span>
-        <h2 class="h2" data-rise>Getting found is its own job</h2>
+        <h2 class="h2" data-rise>SEO Packages</h2>
+        <p class="sec-sub" data-rise>Be the name they find first.</p>
       </div>
-      <p class="lede" data-rise>Separate monthly plans for organic search, scoped on their own. These are the real estate tiers &mdash; there is a matching track for every other kind of business.</p>
+      <p class="lede" data-rise>Monthly SEO plans that put you at the top when buyers and sellers search your area. These are our real estate plans; every other kind of business has its own.</p>
     </div>
 
-    <div class="seo-band" data-rise>
-      <a class="seo-card" href="/services/seo" data-hot>
-        <div class="seo-card__top">
-          <h3 class="seo-card__name">Starter</h3>
-          <span class="seo-card__tag">Getting found</span>
+    <div class="packs packs--seo" data-rise>
+      <button class="pack" type="button" aria-expanded="false" data-hot>
+        <div class="pack__head">
+          <h3 class="pack__name">Starter</h3>
+          <span class="pack__tag">Get on the map</span>
         </div>
-        <p class="seo-card__for">For a single agent building a local footprint<small>Pricing on request</small></p>
-        <ul class="seo-card__list">
-          <li>10 local keywords</li>
-          <li>Google Business Profile, fully set up</li>
-          <li>20 directory citations</li>
-          <li>1 blog post a month</li>
-        </ul>
-        <span class="seo-card__more">See what is included <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></span>
-      </a>
-
-      <a class="seo-card seo-card--lead" href="/services/seo" data-hot>
-        <div class="seo-card__top">
-          <h3 class="seo-card__name">Growth</h3>
-          <span class="seo-card__tag">Most chosen</span>
+        <p class="pack__sum">For a solo agent starting to show up in local search.</p>
+        <p class="pack__hint">Pricing on request</p>
+        <div class="pack__reveal">
+          <div class="pack__revealIn">
+            <ul class="pack__list">
+              <li>Ranking for 10 local search terms</li>
+              <li>Your Google Business Profile, fully set up</li>
+              <li>Listed on 20 trusted directories</li>
+              <li>One new blog post every month</li>
+            </ul>
+            <a class="btn btn--paper" href="/services/seo">See everything included <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          </div>
         </div>
-        <p class="seo-card__for">For a team ready to own its neighborhoods<small>Pricing on request</small></p>
-        <ul class="seo-card__list">
-          <li>25 keywords, neighborhood level</li>
-          <li>4 profile posts a week</li>
-          <li>40&ndash;50 citations &amp; 2&ndash;3 local links a month</li>
-          <li>2&ndash;3 blog posts a month</li>
-        </ul>
-        <span class="seo-card__more">See what is included <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></span>
-      </a>
-
-      <a class="seo-card" href="/services/seo" data-hot>
-        <div class="seo-card__top">
-          <h3 class="seo-card__name">Authority</h3>
-          <span class="seo-card__tag">Market leader</span>
+      </button>
+      <button class="pack" type="button" aria-expanded="true" data-hot>
+        <div class="pack__head">
+          <h3 class="pack__name">Growth</h3>
+          <span class="pack__tag">Most popular</span>
         </div>
-        <p class="seo-card__for">For a brokerage competing across the market<small>Pricing on request</small></p>
-        <ul class="seo-card__list">
-          <li>50+ keywords, zip code level</li>
-          <li>Full technical SEO &amp; Core Web Vitals</li>
-          <li>5&ndash;6 neighborhood pages a quarter</li>
-          <li>Dedicated account manager</li>
-        </ul>
-        <span class="seo-card__more">See what is included <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></span>
-      </a>
+        <p class="pack__sum">For a team ready to own the neighborhoods it works in.</p>
+        <p class="pack__hint">Pricing on request</p>
+        <div class="pack__reveal">
+          <div class="pack__revealIn">
+            <ul class="pack__list">
+              <li>Ranking for 25 neighborhood search terms</li>
+              <li>Four Google profile posts every week</li>
+              <li>40&ndash;50 directory listings and 2&ndash;3 local links a month</li>
+              <li>Two to three blog posts every month</li>
+            </ul>
+            <a class="btn btn--dark" href="/services/seo">See everything included <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          </div>
+        </div>
+      </button>
+      <button class="pack" type="button" aria-expanded="false" data-hot>
+        <div class="pack__head">
+          <h3 class="pack__name">Authority</h3>
+          <span class="pack__tag">Lead your market</span>
+        </div>
+        <p class="pack__sum">For a brokerage competing across every zip code it serves.</p>
+        <p class="pack__hint">Pricing on request</p>
+        <div class="pack__reveal">
+          <div class="pack__revealIn">
+            <ul class="pack__list">
+              <li>Ranking for 50+ search terms, zip code by zip code</li>
+              <li>Full technical SEO and a fast, healthy website</li>
+              <li>Five to six new neighborhood pages each quarter</li>
+              <li>Your own dedicated account manager</li>
+            </ul>
+            <a class="btn btn--dark" href="/services/seo">See everything included <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+          </div>
+        </div>
+      </button>
     </div>
 
     <div class="seo-band__foot" data-rise>
-      <p>Not in real estate? There is a second track for every other kind of business.</p>
+      <p>Not in real estate? We have SEO plans built for every other kind of business too.</p>
       <a class="btn btn--dark" href="/services/seo" data-hot>
         See all SEO plans <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg>
       </a>
@@ -860,7 +880,8 @@ export const SITE_BODY_HTML = `
           <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
           Website templates
         </span>
-        <h2 class="h2" data-rise>Try a site on before <span class="tint">it&rsquo;s yours</span></h2>
+        <h2 class="h2" data-rise>Website Templates</h2>
+        <p class="sec-sub" data-rise>Try a site on before it&rsquo;s yours.</p>
       </div>
       <p class="lede" data-rise>Four real estate sites we have built and launched, rebuilt with placeholder content. Each one is a full site, with search, listing pages, buyers, sellers and more. Click in and explore it like your clients would.</p>
     </div>

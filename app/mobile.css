@@ -376,3 +376,194 @@
   .packs .pack__hint{ opacity:.85; font-size:14px; }
   .packs::before{ background:radial-gradient(closest-side, rgba(200,150,95,.42), rgba(120,75,35,.2) 50%, transparent 78%); }
 }
+/* plan card summary line: always visible, so closed cards are not empty */
+.pack__sum{ margin:14px 0 0; font-size:15px; line-height:1.55; opacity:.82; max-width:34ch; }
+.pack[aria-expanded="true"] .pack__sum{ max-width:46ch; }
+@media (min-width:861px){
+  .packs .pack__hint::after{ content:"  ·  Tap to see what\2019s included"; }
+}
+
+/* ==================================================================
+   PLAN CARDS: smoother slide + nicer type
+   Side cards are dimmed by an overlay whose opacity fades (cheap on the
+   GPU), not by animating opacity/filter on the card itself. The old way
+   made cards see-through mid-slide, so their text stacked into a mess,
+   and re-filtering every frame is what made the slide stutter.
+   ================================================================== */
+@media (min-width:861px){
+  .packs .pack,
+  .packs .pack:not([aria-expanded="true"]),
+  .packs .pack:not([aria-expanded="true"]):hover{ opacity:1; filter:none; }
+  .packs .pack{
+    transition:transform 700ms cubic-bezier(.25,1,.5,1), box-shadow 500ms ease;
+    will-change:transform; backface-visibility:hidden;
+  }
+  .packs .pack::after{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:#120c07; opacity:0; transition:opacity 500ms ease;
+  }
+  .packs .pack:not([aria-expanded="true"])::after{ opacity:.5; }
+  .packs .pack:not([aria-expanded="true"]):hover::after{ opacity:.3; }
+  /* side cards show only the teaser while they wait */
+  .packs .pack:not([aria-expanded="true"]) .pack__reveal{ visibility:hidden; }
+}
+
+/* type */
+.pack__name{ font-family:"Fraunces", Georgia, serif !important; font-weight:500 !important; letter-spacing:-.02em !important; }
+.pack__sum{ font-family:"Fraunces", Georgia, serif; font-style:italic; font-size:17px; line-height:1.5; opacity:.88; }
+.pack__tag{ font-weight:600; letter-spacing:.16em; }
+.pack__list{ font-size:15.5px; line-height:1.5; opacity:1; display:grid; gap:11px; margin-bottom:20px; }
+.pack__list li{ align-items:flex-start; gap:12px; }
+.pack__list li::before{
+  content:"" !important; flex:none; width:18px; height:18px; margin-top:2px; border-radius:50%;
+  opacity:1 !important;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8.25' fill='none' stroke='black' stroke-width='1.2'/%3E%3Cpath d='M5.4 9.3l2.3 2.3 4.9-5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8.25' fill='none' stroke='black' stroke-width='1.2'/%3E%3Cpath d='M5.4 9.3l2.3 2.3 4.9-5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.pack__best{ font-size:14px; opacity:.72; }
+.pack__best strong{ font-weight:600; }
+
+/* SEO plan cards: same type as the plan cards above */
+.seo-card__name{ font-family:"Fraunces", Georgia, serif !important; font-weight:500 !important; letter-spacing:-.02em; font-size:clamp(1.7rem,2.2vw,2.1rem) !important; }
+.seo-card__for{ font-family:"Fraunces", Georgia, serif; font-style:italic; font-weight:400 !important; font-size:18px !important; line-height:1.45; }
+.seo-card__for small{ font-family:"Plus Jakarta Sans", sans-serif; font-style:normal; }
+.seo-card__tag{ font-weight:600; letter-spacing:.16em; }
+.seo-card__list{ display:grid; gap:12px; }
+.seo-card__list li{ display:flex; align-items:flex-start; gap:12px; font-size:15.5px; line-height:1.45; }
+.seo-card__list li::before{
+  content:"" !important; flex:none; width:18px; height:18px; margin-top:2px; opacity:1 !important;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8.25' fill='none' stroke='black' stroke-width='1.2'/%3E%3Cpath d='M5.4 9.3l2.3 2.3 4.9-5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8.25' fill='none' stroke='black' stroke-width='1.2'/%3E%3Cpath d='M5.4 9.3l2.3 2.3 4.9-5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.seo-card__list li{ position:static; padding-left:0; margin-bottom:0; }
+.seo-card__list li::before{ position:static; }
+.seo-card:not(.seo-card--lead) .seo-card__list li::before{ background:var(--espresso); }
+
+/* SEO plans: same dark carousel stage as the plans above */
+@media (min-width:861px){
+  #seo.sec{ background:#120c07; color:var(--paper); overflow:hidden; }
+  #seo .h2{ color:var(--paper); }
+  #seo .lede{ color:rgba(246,244,241,.6); }
+  #seo .eyebrow{ color:rgba(246,244,241,.75); }
+  #seo .seo-band__foot{ border-color:rgba(246,244,241,.16); position:relative; z-index:3; }
+  #seo .seo-band__foot p{ color:rgba(246,244,241,.72); }
+  #seo .seo-band__foot .btn--dark{ background:var(--paper); color:var(--espresso); }
+  /* the plans carousel above has its own glow; these two dark sections now
+     sit back to back, so this one gets a hairline to separate them */
+  #seo.sec{ border-top:1px solid rgba(246,244,241,.08); }
+}
+
+/* Section names over the two carousels, with the old headline as a serif
+   line under each. The SEO stage gets a deep teal so the two dark sections
+   read as two different things. */
+.sec-sub{ margin:14px 0 0; font-family:"Fraunces", Georgia, serif; font-style:italic; font-size:clamp(1.3rem,2.2vw,1.9rem); line-height:1.25; opacity:.85; }
+@media (min-width:861px){
+  #seo.sec{ background:#0b1f1e; border-top:0; }
+  #seo .packs::before{ background:radial-gradient(closest-side, rgba(126,196,188,.36), rgba(40,110,104,.18) 50%, transparent 78%); }
+  #seo .pack::after{ background:#0b1f1e; }
+  #seo .sec-sub, #packages .sec-sub{ color:var(--paper); }
+}
+
+/* Safety net for the scroll reveal: if the observer never marks an element
+   (script slow, blocked, or an element it misses), it still appears after
+   3s instead of staying blank. */
+@keyframes riseFallback{ to{ opacity:1; transform:none; } }
+[data-rise]:not(.in){ animation:riseFallback 600ms ease 3s forwards; }
+
+/* ==================================================================
+   TEMPLATE CARDS (home): nicer presentation
+   ================================================================== */
+.tplh__browser{ border-radius:16px; box-shadow:0 30px 60px -36px rgba(59,41,18,.5), 0 2px 6px rgba(59,41,18,.06); }
+.tplh__chrome{ height:30px; gap:6px; padding:0 12px; }
+.tplh__chrome i{ width:8px; height:8px; }
+.tplh__chrome i:nth-child(1){ background:#e8a598; }
+.tplh__chrome i:nth-child(2){ background:#e9cf8e; }
+.tplh__chrome i:nth-child(3){ background:#a9cfa0; }
+.tplh__url{
+  flex:1; margin-left:10px; height:18px; line-height:18px; border-radius:9px;
+  background:var(--linen); color:var(--ink-faint); font-size:10px; text-align:center;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 10px;
+}
+/* every screen the same height, and short screenshots never leave a gap */
+.tplh__screen img{ min-height:100%; object-fit:cover; object-position:top; }
+/* hover: the page scrolls through itself (existing) and a pill appears */
+.tplh__peek{
+  position:absolute; left:50%; bottom:18px; z-index:2;
+  transform:translate(-50%,12px); opacity:0;
+  padding:10px 18px; border-radius:999px; background:var(--espresso); color:var(--paper);
+  font-size:13px; font-weight:600; box-shadow:0 12px 30px -10px rgba(0,0,0,.5);
+  transition:opacity 300ms ease, transform 400ms var(--ease-out);
+}
+.tplh__screen::after{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(0deg, rgba(20,14,8,.35), transparent 40%); opacity:0; transition:opacity 400ms ease;
+}
+@media (hover:hover){
+  .tplh:hover .tplh__browser{ transform:translateY(-10px) rotate(-.6deg); box-shadow:0 50px 80px -36px rgba(59,41,18,.6), 0 2px 6px rgba(59,41,18,.08); }
+  .tplh:nth-child(even):hover .tplh__browser{ transform:translateY(-10px) rotate(.6deg); }
+  .tplh:hover .tplh__peek{ opacity:1; transform:translate(-50%,0); }
+  .tplh:hover .tplh__screen::after{ opacity:1; }
+  .tplh:hover .tplh__name{ color:var(--cocoa); }
+}
+/* staggered entrance, one card after another */
+.tplh[data-rise]{ transform:translateY(40px) scale(.97); transition-delay:calc(var(--d, 0) * 120ms); }
+.tplh[data-rise].in{ transform:none; }
+.tplh__name{ font-family:"Fraunces", Georgia, serif; font-weight:500; letter-spacing:-.02em; transition:color 300ms ease; }
+/* keep the slow scroll-through even with Windows animations turned off;
+   it only runs on hover, so it never moves on its own */
+.tplh__screen img{ transition:transform 7s cubic-bezier(.45,.05,.35,1) !important; }
+.tplh__browser{ transition:transform 450ms cubic-bezier(.2,.7,.2,1), box-shadow 450ms !important; }
+
+/* TEMPLATE CARDS: one card, preview on top, a proper footer below */
+.tplh{
+  background:var(--paper); border:1px solid var(--hair); border-radius:22px;
+  padding:12px 12px 18px;
+  box-shadow:0 24px 50px -36px rgba(59,41,18,.45);
+  transition:transform 450ms cubic-bezier(.2,.7,.2,1), box-shadow 450ms, border-color 300ms !important;
+}
+.tplh__browser{ box-shadow:none; border-radius:14px; }
+@media (hover:hover){
+  .tplh:hover{ transform:translateY(-8px); border-color:var(--champagne); box-shadow:0 44px 80px -40px rgba(59,41,18,.6); }
+  .tplh:hover .tplh__browser,
+  .tplh:nth-child(even):hover .tplh__browser{ transform:none; box-shadow:none; }
+}
+.tplh__body{ display:grid; gap:14px; padding:18px 8px 0; }
+.tplh__row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.tplh__name{ font-size:clamp(24px,1.9vw,30px) !important; }
+.tplh__fit{
+  flex:none; opacity:1; padding:5px 10px; border-radius:999px;
+  background:var(--linen); color:var(--cocoa); font-size:9.5px; font-weight:700; letter-spacing:.14em;
+}
+/* palette as a joined strip of chips */
+.tplh__swatches{ display:flex; margin:0; border-radius:8px; overflow:hidden; height:10px; box-shadow:inset 0 0 0 1px var(--hair); }
+.tplh__swatches i{ flex:1; width:auto; height:100%; border:0; border-radius:0; margin:0; box-shadow:none; }
+.tplh__go{
+  justify-content:center; padding:12px 16px; border-radius:999px;
+  border:1px solid var(--ink); color:var(--ink); font-size:13.5px;
+  transition:background-color 300ms ease, color 300ms ease;
+}
+.tplh:hover .tplh__go{ background:var(--espresso); border-color:var(--espresso); color:var(--paper); }
+.tplh__peek{ font-size:12px; padding:8px 14px; background:rgba(20,14,8,.78); backdrop-filter:blur(6px); }
+@media (hover:hover){ .tplh[data-rise].in:hover{ transform:translateY(-8px); } }
+.tplh[data-rise].in:hover{ transition-delay:0s; }
+
+/* TEMPLATE CARDS v3: lighter footer */
+.tplh{ padding:10px 10px 20px; border-radius:24px; }
+.tplh__body{ padding:20px 10px 0; gap:0; }
+.tplh__row{ align-items:center; gap:14px; }
+.tplh__name{ font-size:clamp(26px,2vw,32px) !important; line-height:1; margin:0 0 10px; }
+.tplh__meta{ display:flex; align-items:center; gap:12px; }
+.tplh__fit{ padding:0; background:none; color:var(--ink-faint); font-size:10px; letter-spacing:.16em; }
+.tplh__swatches{ height:auto; border-radius:0; overflow:visible; box-shadow:none; gap:4px; }
+.tplh__swatches i{ flex:none; width:12px; height:12px; border-radius:50%; box-shadow:0 0 0 1px var(--hair); }
+.tplh__go{
+  flex:none; width:52px; height:52px; padding:0; border-radius:50%;
+  display:grid; place-items:center; border:1px solid var(--hair); background:var(--paper);
+  transition:background-color 300ms ease, border-color 300ms ease, transform 400ms var(--ease-out);
+}
+.tplh:hover .tplh__go{ background:var(--espresso); border-color:var(--espresso); color:var(--paper); transform:rotate(-45deg); }
+.tplh:hover .tplh__go svg{ transform:none; }
+.tplh__peek{ white-space:nowrap; left:16px; bottom:16px; transform:translateY(12px); }
+@media (hover:hover){ .tplh:hover .tplh__peek{ transform:none; } }

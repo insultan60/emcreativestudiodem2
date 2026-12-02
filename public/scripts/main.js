@@ -336,11 +336,14 @@ if (deck) {
 /* ==================================================================
    5. PACKAGES — one open at a time
    ================================================================== */
-const packs = [...document.querySelectorAll('.pack')];
-packs.forEach(p => {
-  const open = () => packs.forEach(q => q.setAttribute('aria-expanded', String(q === p)));
-  p.addEventListener('click', open);
-  if (FINE) p.addEventListener('pointerenter', open);
+/* one open card per .packs carousel (the plans and the SEO plans each
+   have their own). Click only: in the carousel a side card slides under
+   the pointer, so opening on hover set off a loop of cards swapping. */
+document.querySelectorAll('.packs').forEach(group => {
+  const packs = [...group.querySelectorAll('.pack')];
+  packs.forEach(p => {
+    p.addEventListener('click', () => packs.forEach(q => q.setAttribute('aria-expanded', String(q === p))));
+  });
 });
 
 /* ==================================================================
@@ -1089,4 +1092,39 @@ document.querySelectorAll('canvas[data-art]').forEach(cv => {
   }
 })();
 
+})();
+
+/* ==================================================================
+   EDITORIAL INTRO: pinned, scroll-linked. On desktop the section sticks
+   inside a taller .ed-track; scrolling through the track plays --p from
+   0 to 1 (the halves slide in from their sides, the panel opens, the
+   stats rise) and the page moves on once it is complete. On phones there
+   is no pin and --p follows the section's own position. Runs even with
+   reduced motion set, at the client's request: it moves only with the
+   reader's own scrolling.
+   ================================================================== */
+(() => {
+  const sec = document.querySelector('.ed-intro');
+  if (!sec) return;
+  sec.classList.add('ed-scrub');
+  const track = sec.parentElement && sec.parentElement.classList.contains('ed-track') ? sec.parentElement : null;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    let p;
+    if (track && getComputedStyle(sec).position === 'sticky') {
+      const t = track.getBoundingClientRect();
+      const run = Math.max(1, t.height - vh);
+      p = (-t.top + vh * 0.35) / (run * 0.8 + vh * 0.35);
+    } else {
+      const r = sec.getBoundingClientRect();
+      p = (vh - r.top) / (vh * 0.75);
+    }
+    sec.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 })();

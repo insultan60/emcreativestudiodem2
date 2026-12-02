@@ -53,7 +53,7 @@ export default function SiteBody() {
       {/* Click-to-play for the home reel. The opening animation is not in
           here - the frame rides main.js's reveal observer like everything
           else; this only attaches the play handler. */}
-      <Script src="/scripts/showreel.js" strategy="afterInteractive" />
+      <Script src="/scripts/reelBubble.js" strategy="afterInteractive" />
       {/* Delegated from document, so it does not care that the matcher injects
           its CTA long after this runs. */}
       <Script src="/scripts/booking.js" strategy="afterInteractive" />

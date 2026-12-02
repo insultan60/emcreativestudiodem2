@@ -3181,3 +3181,211 @@ html body .sec, html body .quote{
 .hero__hl{ color:var(--paper); text-shadow:0 2px 24px rgba(0,0,0,.35); }
 .hero__hl .tint{ color:var(--champagne); }
 .hero__proof, .hero__proof b{ color:var(--paper); }
+
+/* ==================================================================
+   EDITORIAL INTRO (home, under the first screen)
+   ================================================================== */
+.ed-intro{
+  display:grid; grid-template-columns:1fr 1fr;
+  background:var(--paper); color:var(--ink);
+  border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+  min-height:min(88vh,760px);
+}
+.ed-mono{
+  font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  font-size:13px; line-height:1.45; letter-spacing:0; margin:0; color:var(--ink);
+}
+.ed-intro__left{
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:clamp(28px,3.4vw,48px) clamp(20px,3vw,44px) clamp(24px,3vw,40px);
+  border-right:1px solid var(--hair);
+}
+.ed-intro__meta{ display:grid; grid-template-columns:auto 1fr; gap:clamp(28px,6vw,110px); align-items:start; }
+.ed-intro__est{ display:flex; align-items:center; gap:10px; white-space:nowrap; }
+.ed-intro__est span{ display:inline-block; width:56px; height:1px; background:currentColor; }
+.ed-intro__notes{ display:grid; gap:22px; }
+.ed-intro__mark{
+  margin:clamp(40px,8vh,90px) 0 0;
+  font-family:var(--display); font-weight:500; text-transform:uppercase;
+  font-size:clamp(4rem,10.5vw,10.5rem); line-height:.84; letter-spacing:-.06em;
+}
+.ed-intro__mark sup{ font-size:.32em; vertical-align:top; position:relative; top:.25em; margin-left:.06em; letter-spacing:0; }
+.ed-intro__cta{
+  display:flex; align-items:center; gap:24px; margin-top:clamp(22px,3vh,36px);
+  color:var(--ink); text-decoration:none;
+}
+.ed-intro__line{ position:relative; flex:1; max-width:220px; height:1px; background:currentColor; transition:max-width 500ms var(--ease-out); }
+.ed-intro__line::after{ content:""; position:absolute; right:0; top:-4px; width:9px; height:9px; border-top:1px solid currentColor; border-right:1px solid currentColor; transform:rotate(45deg); }
+.ed-intro__cta:hover .ed-intro__line{ max-width:300px; }
+
+.ed-intro__right{ display:grid; grid-template-rows:auto 1fr; }
+.ed-intro__hl{
+  margin:0; padding:clamp(28px,3.4vw,48px) clamp(20px,3vw,44px);
+  font-family:var(--display); font-weight:500; text-transform:uppercase;
+  font-size:clamp(2.1rem,4.3vw,4.4rem); line-height:.98; letter-spacing:-.035em; max-width:13ch;
+}
+.ed-intro__panel{ position:relative; overflow:hidden; background:#7f8f7a; min-height:320px; }
+.ed-intro__panel img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55; mix-blend-mode:multiply; filter:grayscale(.35); }
+.ed-intro__stats{
+  position:absolute; inset:auto 0 0 0; margin:0; padding:clamp(18px,2.4vw,32px) clamp(20px,3vw,44px);
+  list-style:none; display:flex; gap:clamp(22px,4vw,60px); flex-wrap:wrap; color:var(--paper);
+  background:linear-gradient(0deg, rgba(20,14,8,.55), transparent);
+}
+.ed-intro__stats b{ display:block; font-family:var(--display); font-weight:500; font-size:clamp(2rem,3.4vw,3.2rem); line-height:1; letter-spacing:-.03em; }
+.ed-intro__stats .ed-mono{ display:block; margin-top:8px; color:rgba(246,244,241,.85); }
+
+@media (max-width:860px){
+  .ed-intro{ grid-template-columns:1fr; min-height:0; }
+  .ed-intro__left{ border-right:0; border-bottom:1px solid var(--hair); }
+  .ed-intro__meta{ grid-template-columns:1fr; gap:18px; }
+  .ed-intro__mark{ font-size:clamp(4.2rem,23vw,7rem); }
+  .ed-intro__panel{ min-height:300px; }
+}
+
+/* EDITORIAL INTRO: scroll-linked entrance (see main.js). --p is 0..1;
+   each piece uses its own slice of it so they arrive one after another. */
+.ed-intro{ overflow:hidden; --p:1; }
+.ed-scrub{ --p:0; }
+.ed-scrub .ed-intro__hl{
+  --q:clamp(0, calc(var(--p) * 1.6), 1);
+  transform:translateX(calc((1 - var(--q)) * 45%)); opacity:var(--q);
+}
+.ed-scrub .ed-intro__mark{
+  --q:clamp(0, calc(var(--p) * 1.6 - .15), 1);
+  transform:translateX(calc((1 - var(--q)) * -45%)); opacity:var(--q);
+}
+.ed-scrub .ed-intro__meta{
+  --q:clamp(0, calc(var(--p) * 1.6 - .3), 1);
+  transform:translateX(calc((1 - var(--q)) * -120px)); opacity:var(--q);
+}
+.ed-scrub .ed-intro__panel{
+  --q:clamp(0, calc(var(--p) * 1.5 - .25), 1);
+  clip-path:inset(0 0 0 calc((1 - var(--q)) * 100%));
+}
+.ed-scrub .ed-intro__panel img{ transform:scale(calc(1.15 - var(--q, 1) * .15)); }
+.ed-scrub .ed-intro__stats li{
+  --q:clamp(0, calc(var(--p) * 2 - 1), 1);
+  transform:translateY(calc((1 - var(--q)) * 30px)); opacity:var(--q);
+}
+.ed-scrub .ed-intro__cta{
+  --q:clamp(0, calc(var(--p) * 2 - .9), 1);
+  transform:translateX(calc((1 - var(--q)) * -80px)); opacity:var(--q);
+}
+
+/* EDITORIAL INTRO: pinned while it plays. The track is taller than the
+   screen; the section sticks to the top inside it, so the scroll through
+   the extra height drives --p (main.js) and the page only moves on once
+   everything is in. Phones skip the pin. */
+@media (min-width:861px){
+  .ed-track{ position:relative; height:230vh; }
+  .ed-track > .ed-intro{ position:sticky; top:0; height:100vh; min-height:0; }
+}
+
+/* same type as the rest of the site: display font, bold, sentence case;
+   body font for the small notes */
+.ed-mono{ font-family:var(--sans); font-size:15px; line-height:1.55; color:var(--ink-soft); }
+.ed-intro__est{ font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:12px; color:var(--ink); }
+.ed-intro__mark{ font-weight:800; letter-spacing:-.055em; text-transform:none; }
+.ed-intro__hl{ font-weight:800; text-transform:none; letter-spacing:-.035em; line-height:1.02; font-size:clamp(2.2rem,4vw,4.2rem); }
+.ed-intro__stats b{ font-weight:800; }
+.ed-intro__stats .ed-mono{ font-size:14px; }
+.ed-intro__cta .ed-mono{ font-weight:600; color:var(--ink); }
+
+/* ==================================================================
+   REEL BUBBLE (home): floating circle that grows into a full-screen
+   player. Behaviour in scripts/reelBubble.js.
+   ================================================================== */
+.reel{ padding-block:clamp(80px,12vh,140px); }
+.reel__wrap{ display:flex; flex-direction:column; align-items:center; text-align:center; }
+.reel__ttl{ margin-top:14px; }
+.reel__lede{ max-width:52ch; margin:16px auto 0; }
+.reel__bubble{
+  position:relative; margin-top:clamp(40px,7vh,72px);
+  width:clamp(220px,24vw,320px); aspect-ratio:1; border:0; padding:0;
+  border-radius:50%; cursor:pointer; background:var(--espresso);
+  box-shadow:0 40px 80px -30px rgba(40,25,10,.55), 0 0 0 10px rgba(214,198,180,.25);
+  animation:reelFloat 6s ease-in-out infinite;
+  transition:box-shadow 400ms ease, transform 400ms var(--ease-out);
+}
+.reel__bubble:hover{ box-shadow:0 50px 90px -30px rgba(40,25,10,.6), 0 0 0 16px rgba(214,198,180,.35); }
+.reel__preview{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.reel__ring{
+  position:absolute; inset:-34px; width:calc(100% + 68px); height:calc(100% + 68px);
+  pointer-events:none; animation:reelSpin 22s linear infinite;
+}
+.reel__ring text{ font-family:var(--sans); font-size:11.5px; font-weight:700; letter-spacing:.32em; fill:var(--espresso); }
+.reel__play{
+  position:absolute; left:50%; top:50%; width:72px; height:72px; margin:-36px 0 0 -36px;
+  display:grid; place-items:center; border-radius:50%;
+  background:rgba(246,244,241,.9); color:var(--espresso);
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.5);
+  transition:transform 300ms var(--ease-out);
+}
+.reel__play svg{ margin-left:4px; }
+.reel__bubble:hover .reel__play{ transform:scale(1.1); }
+@keyframes reelFloat{ 0%,100%{ translate:0 0; } 50%{ translate:0 -14px; } }
+@keyframes reelSpin{ to{ transform:rotate(360deg); } }
+
+.reel-modal{
+  position:fixed; inset:0; z-index:200; background:#0b0806;
+  display:grid; place-items:center;
+  clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%));
+  transition:clip-path 850ms cubic-bezier(.77,0,.18,1);
+}
+.reel-modal[hidden]{ display:none; }
+.reel-modal.is-open{ clip-path:circle(150vmax at var(--x,50%) var(--y,50%)); }
+.reel-modal__video{
+  width:min(92vw, calc(84vh * 16 / 9)); max-height:84vh; border-radius:14px; background:#000;
+  opacity:0; transform:scale(.94); transition:opacity 500ms ease 450ms, transform 700ms var(--ease-out) 350ms;
+}
+.reel-modal.is-open .reel-modal__video{ opacity:1; transform:none; }
+.reel-modal__close{
+  position:absolute; top:22px; right:22px; width:52px; height:52px; border-radius:50%;
+  border:1px solid rgba(246,244,241,.3); background:rgba(246,244,241,.08); cursor:pointer;
+}
+.reel-modal__close span{ position:absolute; left:50%; top:50%; width:20px; height:1.5px; margin:-.75px 0 0 -10px; background:#F6F4F1; }
+.reel-modal__close span:first-child{ transform:rotate(45deg); }
+.reel-modal__close span:last-child{ transform:rotate(-45deg); }
+html.reel-lock, html.reel-lock body{ overflow:hidden; }
+
+/* REEL BUBBLE: background effect */
+.reel{ position:relative; overflow:hidden; isolation:isolate; }
+/* two blurred colour fields drifting slowly behind everything */
+.reel::before, .reel::after{
+  content:""; position:absolute; z-index:-1; border-radius:50%; filter:blur(70px); pointer-events:none;
+}
+.reel::before{
+  width:46vw; height:46vw; left:8%; top:28%;
+  background:radial-gradient(circle, rgba(214,198,180,.75), transparent 65%);
+  animation:reelDriftA 18s ease-in-out infinite;
+}
+.reel::after{
+  width:40vw; height:40vw; right:6%; top:38%;
+  background:radial-gradient(circle, rgba(156,201,196,.55), transparent 65%);
+  animation:reelDriftB 22s ease-in-out infinite;
+}
+@keyframes reelDriftA{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(10vw,-6vh) scale(1.15); } }
+@keyframes reelDriftB{ 0%,100%{ transform:translate(0,0) scale(1.1); } 50%{ transform:translate(-9vw,5vh) scale(.95); } }
+
+/* warm glow and rippling rings around the bubble */
+.reel__halo{
+  position:absolute; left:50%; top:50%; width:100%; height:100%;
+  transform:translate(-50%,-50%); pointer-events:none; z-index:-1;
+}
+.reel__halo::before{
+  content:""; position:absolute; inset:-60%; border-radius:50%;
+  background:radial-gradient(circle, rgba(200,150,95,.35), transparent 62%);
+}
+.reel__halo i{
+  position:absolute; inset:0; border-radius:50%;
+  border:1.5px solid rgba(59,41,18,.28);
+  animation:reelRipple 4.8s cubic-bezier(.2,.6,.35,1) infinite;
+}
+.reel__halo i:nth-child(2){ animation-delay:1.6s; }
+.reel__halo i:nth-child(3){ animation-delay:3.2s; }
+@keyframes reelRipple{
+  0%  { transform:scale(1); opacity:.9; }
+  100%{ transform:scale(2.3); opacity:0; }
+}
+/* the spinning words sat on the photo's edge; push them clear */
+.reel__ring{ inset:-46px; width:calc(100% + 92px); height:calc(100% + 92px); }

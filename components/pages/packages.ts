@@ -78,76 +78,78 @@ export const HTML = `<svg width="0" height="0" style="position:absolute" aria-hi
           <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
           Ways to work together
         </span>
-        <h2 class="h2" data-rise>Not every brand needs the same reach</h2>
+        <h2 class="h2" data-rise>Marketing Packages</h2>
+        <p class="sec-sub" data-rise>Not every brand needs the same reach.</p>
       </div>
       <p class="lede" data-rise>Retainers start after the build. Every tier includes the reporting, because guessing is expensive.</p>
     </div>
 
     <div class="packs" id="packs" data-rise>
-      <button class="pack" type="button" aria-expanded="false">
+      <button class="pack" type="button" aria-expanded="false" data-hot>
         <div class="pack__head">
           <h3 class="pack__name">Essentials</h3>
-          <span class="pack__tag">Getting found</span>
+          <span class="pack__tag">Get found</span>
         </div>
+        <p class="pack__sum">The foundation: show up when local clients search, and stay polished month after month.</p>
         <p class="pack__hint">Pricing on request</p>
         <div class="pack__reveal">
           <div class="pack__revealIn">
             <ul class="pack__list">
-              <li>Technical SEO and local listings</li>
-              <li>Two content pieces a month</li>
-              <li>Quarterly design refresh</li>
-              <li>Monthly revenue report</li>
+              <li>Local SEO and Google listings, set up and kept current</li>
+              <li>Two fresh pieces of content every month</li>
+              <li>A design refresh every quarter</li>
+              <li>A clear monthly report on what it brought in</li>
             </ul>
-            <p class="pack__best"><strong>Best for</strong> a single agent or a small team building a foundation</p>
-            <a class="btn btn--paper" href="/contact">Start here <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+            <p class="pack__best"><strong>Ideal for</strong> solo agents and small teams laying the groundwork</p>
+            <a class="btn btn--paper" href="/contact">Start with Essentials <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
           </div>
         </div>
       </button>
-
-      <button class="pack" type="button" aria-expanded="true">
+      <button class="pack" type="button" aria-expanded="true" data-hot>
         <div class="pack__head">
           <h3 class="pack__name">Signature</h3>
-          <span class="pack__tag">Most chosen</span>
+          <span class="pack__tag">Most popular</span>
         </div>
+        <p class="pack__sum">Everything in Essentials, plus the ads and content that keep your name in front of buyers.</p>
         <p class="pack__hint">Pricing on request</p>
         <div class="pack__reveal">
           <div class="pack__revealIn">
             <ul class="pack__list">
               <li>Everything in Essentials</li>
-              <li>Paid social and search, managed</li>
-              <li>Monthly content shoot</li>
-              <li>Landing pages on request</li>
-              <li>A strategist on standing call</li>
+              <li>Social and Google ads, fully managed</li>
+              <li>A professional content shoot every month</li>
+              <li>Landing pages whenever a launch needs one</li>
+              <li>Your own strategist, a call away</li>
             </ul>
-            <p class="pack__best"><strong>Best for</strong> a growing team ready to run paid alongside organic</p>
-            <a class="btn btn--dark" href="/contact">Start here <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+            <p class="pack__best"><strong>Ideal for</strong> growing teams ready to add paid reach to organic growth</p>
+            <a class="btn btn--dark" href="/contact">Start with Signature <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
           </div>
         </div>
       </button>
-
-      <button class="pack" type="button" aria-expanded="false">
+      <button class="pack" type="button" aria-expanded="false" data-hot>
         <div class="pack__head">
           <h3 class="pack__name">Bespoke</h3>
-          <span class="pack__tag">Full studio</span>
+          <span class="pack__tag">Your full studio</span>
         </div>
+        <p class="pack__sum">A complete marketing department: brand, website and campaigns, run by one dedicated team.</p>
         <p class="pack__hint">Pricing on request</p>
         <div class="pack__reveal">
           <div class="pack__revealIn">
             <ul class="pack__list">
-              <li>Full rebrand and site build</li>
-              <li>Multi-market campaign work</li>
-              <li>Dedicated studio team</li>
-              <li>Weekly working sessions</li>
+              <li>A full rebrand and a new website</li>
+              <li>Campaigns across every market you serve</li>
+              <li>A dedicated studio team</li>
+              <li>Weekly working sessions with you</li>
             </ul>
-            <p class="pack__best"><strong>Best for</strong> a brokerage or multi-market team that needs a marketing department, not a vendor</p>
-            <a class="btn btn--dark" href="/contact">Talk to us <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
+            <p class="pack__best"><strong>Ideal for</strong> brokerages and multi-market teams that need a partner, not a vendor</p>
+            <a class="btn btn--dark" href="/contact">Let&rsquo;s talk <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
           </div>
         </div>
       </button>
     </div>
 
     <div class="packs-cta" data-rise>
-      <p class="packs-cta__txt">Not sure which tier fits? We&rsquo;ll look at your site first &mdash; free, no pitch.</p>
+      <p class="packs-cta__txt">Not sure which plan is right for you? We&rsquo;ll review your marketing for free and recommend one, with no sales pitch.</p>
       <a class="btn btn--dark packs-cta__btn" href="/contact">Get a free evaluation <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></a>
     </div>
   </div>
