@@ -81,12 +81,12 @@ export const HTML = `<svg width="0" height="0" style="position:absolute" aria-hi
   <div class="hero__weave" aria-hidden="true"></div>
 
   <div class="hero__inner">
-    <span class="eyebrow">Real Estate &middot; Website Templates</span>
+    <span class="eyebrow">The Website Collection</span>
     <h1 class="hero__hl" data-words>Live sites, ready to<br><em class="tint">wear your brand.</em></h1>
   </div>
 
   <p class="hero__lede">
-    <strong>Four designs we have built and launched for working agents and teams.</strong> Each is a full site: home, property search, listing pages, buyers, sellers, neighborhoods, about and contact. Click through it the way your clients would, on desktop or on a phone, then pick the one that feels like you.
+    <strong>Four designs we have built and launched, ready to be shaped around any business.</strong> Each is a full site with a home page, service and detail pages, about and contact, and the real estate versions add property search and listings. Click through it the way your customers would, on desktop or on a phone, then pick the one that feels like you.
   </p>
 
   <div class="hero__bubs">

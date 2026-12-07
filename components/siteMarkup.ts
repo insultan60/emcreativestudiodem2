@@ -878,19 +878,19 @@ export const SITE_BODY_HTML = `
       <div>
         <span class="eyebrow" data-rise>
           <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
-          Website templates
+          The Website Collection
         </span>
-        <h2 class="h2" data-rise>Website Templates</h2>
-        <p class="sec-sub" data-rise>Try a site on before it&rsquo;s yours.</p>
+        <h2 class="h2" data-rise>Find Your Type. Then Click.</h2>
+        <p class="sec-sub" data-rise>Take our website designs for a spin and see what feels like you.</p>
       </div>
-      <p class="lede" data-rise>Four real estate sites we have built and launched, rebuilt with placeholder content. Each one is a full site, with search, listing pages, buyers, sellers and more. Click in and explore it like your clients would.</p>
+      <p class="lede" data-rise>Four full websites we have designed, built and launched, rebuilt with placeholder content. Each one can be shaped around any business, whether you are a solo professional, a boutique brand or a growing team. Click in and explore it like your customers would.</p>
     </div>
 
     <div class="tplh-grid">${TEMPLATE_CARDS}
     </div>
 
     <div class="tplh-foot" data-rise>
-      <p>Every template is tailored to your brand, pages and listings before launch.</p>
+      <p>Every design is tailored to your brand, your pages and your business before launch.</p>
       <a class="btn btn--dark" href="/templates" data-hot>
         See all templates <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg>
       </a>

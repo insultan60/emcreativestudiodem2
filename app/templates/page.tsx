@@ -11,9 +11,9 @@ import "../mobile.css";
 import "../accent.css";
 
 export const metadata: Metadata = {
-  title: "Real Estate Website Templates — The EM Creative Studio",
+  title: "Website Templates — The EM Creative Studio",
   description:
-    "Preview four real estate website templates from The EM Creative Studio, each based on a live agent or team site. Try them on desktop and mobile, then make one yours.",
+    "Preview four website templates from The EM Creative Studio, each based on a live site we have launched. Try them on desktop and mobile, then make one yours.",
   alternates: { canonical: "/templates" },
 };
 

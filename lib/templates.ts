@@ -21,7 +21,7 @@ export const TEMPLATES: SiteTemplate[] = [
   {
     slug: "summit",
     name: "Summit",
-    fit: "Solo agent",
+    fit: "Personal brand",
     summary:
       "Polished and confident in deep teal and muted gold on warm ivory, with Fraunces serif headlines. A full-screen hero with a glass action pill leads into roomy card sections and soft fade-up motion.",
     features: [
@@ -36,7 +36,7 @@ export const TEMPLATES: SiteTemplate[] = [
   {
     slug: "haven",
     name: "Haven",
-    fit: "Solo agent",
+    fit: "Solo professional",
     summary:
       "Warm, editorial luxury: cream and blush grounds, elegant serif headlines with italic accents and a cinematic full-screen hero. Calm, airy and personal, built around one agent's story.",
     features: [
@@ -51,7 +51,7 @@ export const TEMPLATES: SiteTemplate[] = [
   {
     slug: "lumen",
     name: "Lumen",
-    fit: "Solo agent",
+    fit: "Boutique business",
     summary:
       "Quiet and refined in moss, parchment and clay, with Cormorant serif headlines and a staged hero entrance. Made for agents who sell homes with character and want the site to feel the same way.",
     features: [
@@ -66,7 +66,7 @@ export const TEMPLATES: SiteTemplate[] = [
   {
     slug: "meridian",
     name: "Meridian",
-    fit: "Real estate team",
+    fit: "Team or firm",
     summary:
       "Cinematic and bold: full-bleed imagery, warm cream pages broken by deep ink bands, and restrained coral buttons. Room for a whole team, with an interactive market map and slow, smooth reveals.",
     features: [
