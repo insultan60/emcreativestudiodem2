@@ -52,7 +52,12 @@ const TEMPLATE_CARDS = TEMPLATES.map(
 // Auto-extracted static markup from the original em-creative-studio-home_17.html.
 // Rendered via dangerouslySetInnerHTML to preserve pixel-exact structure that the
 // hand-tuned CSS and vanilla-JS behaviour scripts in /public/scripts depend on.
-export const SITE_BODY_HTML = `
+//
+// Split in two around the "Design in Motion" carousel (components/
+// MotionShowcase.tsx), which SiteBody renders between the halves: the top is
+// the nav and the first screen, the bottom is everything from the marquee on.
+// The editorial intro that used to sit between them now opens /motion.
+export const SITE_BODY_TOP = `
 
 <!-- =============================================================
      Reusable crown, lifted from the supplied logo mark
@@ -306,46 +311,10 @@ export const SITE_BODY_HTML = `
   </div>
 </section>
 </div><!-- /.atmos -->
+`;
 
-<!-- ========================== EDITORIAL INTRO =========================
-     Straight after the first screen. A split spread: on the left small
-     mono-type facts over a huge wordmark; on the right the promise in caps
-     over an image panel with the headline figures. No data-rise here, so
-     nothing waits on the scroll observer and nothing can sit blank. The
-     figures match the hero and stats sections; keep them in step. -->
-<div class="ed-track">
-<section class="ed-intro" aria-labelledby="edIntroTitle">
-  <div class="ed-intro__left">
-    <div class="ed-intro__meta">
-      <p class="ed-mono ed-intro__est">EST <span aria-hidden="true"></span> 2019</p>
-      <div class="ed-intro__notes">
-        <p class="ed-mono">Full-service marketing<br>studio, Los Angeles</p>
-        <p class="ed-mono">We run your social, content,<br>ads and email under one<br>brand, so you can get back<br>to running the business</p>
-      </div>
-    </div>
-    <p class="ed-intro__mark" aria-hidden="true">EM<br>STUDIO<sup>&copy;</sup></p>
-    <a class="ed-intro__cta" href="/contact#book" data-hot>
-      <span class="ed-mono">(book a call)</span>
-      <span class="ed-intro__line" aria-hidden="true"></span>
-    </a>
-  </div>
-  <div class="ed-intro__right">
-    <h2 class="ed-intro__hl" id="edIntroTitle">We build marketing that grows your business</h2>
-    <div class="ed-intro__panel">
-      <img src="/images/steps/listen.webp" alt="The EM Creative Studio team planning a client campaign around a laptop" loading="lazy" decoding="async">
-      <ul class="ed-intro__stats">
-        <li><b>98%</b><span class="ed-mono">client retention</span></li>
-        <li><b>7 yrs</b><span class="ed-mono">marketing in LA</span></li>
-        <li><b>6</b><span class="ed-mono">services, one team</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-</div>
-
-
-
-
+// Everything after the carousel.
+export const SITE_BODY_BOTTOM = `
 <!-- ===================== MARQUEE ===================== -->
 <!-- Two quiet rows running in opposite directions: what the studio does,
      then who it does it for. Every word links to its page. -->

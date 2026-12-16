@@ -1,3 +1,4 @@
+import { MOTION_WORK } from "./motionWork";
 import { INDUSTRIES, SERVICES } from "./details";
 
 /* Every public page, grouped. The XML sitemap (app/sitemap.ts) and the
@@ -19,6 +20,8 @@ export const PAGE_GROUPS: { title: string; pages: SitePage[] }[] = [
     pages: [
       page("Home", "/", 1, "monthly"),
       page("About", "/about", 0.7, "monthly"),
+      page("Studio & Services", "/motion", 0.7, "monthly"),
+      ...MOTION_WORK.map((w) => page(w.title, `/motion/${w.slug}`, 0.5, "yearly")),
       page("Packages", "/packages", 0.8, "monthly"),
       page("Website Templates", "/templates", 0.7, "monthly"),
       page("Testimonials", "/testimonials", 0.6, "monthly"),

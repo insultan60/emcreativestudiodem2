@@ -1,0 +1,108 @@
+/* "Design in Motion", the home page's scroll-driven carousel. Geometry and
+   timing live in components/MotionShowcase.tsx; this sheet is layout and look
+   only. Imported by app/page.tsx after globals.css, whose tokens it uses. */
+.dim{
+  position:relative; overflow:clip;
+  background:var(--paper);
+  color:var(--espresso);
+  font-family:var(--sans);
+}
+/* scroll length of the whole scene: taller = slower */
+.dim__track{ position:relative; height:520vh; }
+.dim__sticky{
+  position:sticky; top:0; height:100vh; height:100svh; overflow:hidden;
+  background:linear-gradient(180deg, var(--paper) 0%, var(--linen) 100%);
+}
+
+/* full-screen 3D scene; the footer line sits on top of it */
+.dim__stage{ position:absolute; inset:0; perspective:800px; perspective-origin:50% 50%; }
+
+/* headline: behind the cards */
+.dim__title{
+  position:absolute; inset:0; margin:0; pointer-events:none; z-index:1; /* under the ribbon */
+  font-family:var(--display); font-weight:600; letter-spacing:-.05em; line-height:.9;
+  font-size:clamp(46px, 6.6vw, 140px); text-transform:uppercase;
+}
+.dim__line{ position:absolute; left:50%; translate:-50% -50%; white-space:nowrap; will-change:transform; }
+.dim__line--1{ top:42%; }
+.dim__line--2{ top:57%; }
+.dim__sub{
+  position:absolute; left:50%; top:67%; translate:-50% -50%; margin:0; z-index:1;
+  font-size:10px; font-weight:600; letter-spacing:.08em; line-height:1.4; text-transform:uppercase; text-align:center;
+  white-space:nowrap;
+}
+
+/* the ribbon: a coil of two-sided cards. No opacity or overflow on these
+   wrappers, either would flatten the 3D. */
+.dim__ribbon{ position:absolute; inset:0; z-index:2; pointer-events:none; transform-style:preserve-3d; }
+.dim__helix{ position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; will-change:transform; }
+.dim__seg{ position:absolute; left:0; top:0; transform-style:preserve-3d; }
+.dim__face{
+  /* one slice of a card; the outer slices carry the rounded corners, and a
+     transparent outline lets the 3D edges anti-alias */
+  position:absolute; inset:0; display:block; background-color:#fff; background-repeat:no-repeat;
+  outline:1px solid transparent;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+}
+.dim__face--l{ border-radius:var(--dim-rad, 14px) 0 0 var(--dim-rad, 14px); }
+.dim__face--r{ border-radius:0 var(--dim-rad, 14px) var(--dim-rad, 14px) 0; }
+.dim__face--back{ transform:rotateY(180deg); }
+
+/* the six services the ribbon hands over to; each opens its part of /motion */
+.dim__grid{ position:absolute; inset:0; z-index:3; pointer-events:none; transform-style:preserve-3d; }
+.dim__tile{
+  position:absolute; left:50%; top:50%; display:block;
+  border-radius:16px; overflow:hidden; background:#fff;
+  color:#fff; text-decoration:none;
+  box-shadow:0 18px 40px -18px rgba(59,41,18,.45);
+  will-change:transform, opacity;
+}
+.dim__tile img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s var(--ease-out); }
+/* the label sits on its own dark chip: the work samples behind it are busy,
+   and many have text of their own near the bottom */
+.dim__label{
+  position:absolute; left:12px; bottom:12px; z-index:1;
+  display:flex; align-items:baseline; gap:8px;
+  padding:7px 14px 7px 12px; border-radius:999px;
+  background:rgba(32,22,10,.86); box-shadow:0 8px 18px -10px rgba(20,14,8,.6);
+  font-size:clamp(12px, 1vw, 15px); font-weight:700; letter-spacing:-.005em; line-height:1.2;
+  white-space:nowrap; opacity:0; transition:opacity .4s;
+}
+.dim__no{ font-size:.78em; font-weight:600; letter-spacing:.12em; opacity:.75; }
+.dim__stage[data-done="true"] .dim__label{ opacity:1; }
+.dim__tile:focus-visible{ outline:2px solid var(--cocoa); outline-offset:3px; }
+@media (hover:hover) and (pointer:fine){
+  .dim__stage[data-done="true"] .dim__tile:hover img{ transform:scale(1.06); }
+}
+
+.dim__foot{
+  position:absolute; left:0; right:0; bottom:0; z-index:5;
+  display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+  padding:0 var(--gut) 26px; font-size:12px; line-height:1.45; pointer-events:none;
+}
+.dim__foot p{ margin:0; color:var(--ink-soft); }
+.dim__foot a{ pointer-events:auto; }
+.dim__hint{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.6; }
+.dim__more{
+  color:inherit; text-decoration:none; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  border-bottom:1px solid currentColor; padding-bottom:3px; white-space:nowrap;
+  transition:color .25s;
+}
+@media (hover:hover) and (pointer:fine){
+  .dim__more:hover{ color:var(--cocoa); }
+}
+
+@media (max-width:700px){
+  .dim__track{ height:460vh; }
+  .dim__line--1{ top:40%; }
+  .dim__line--2{ top:52%; }
+  .dim__sub{ top:62%; }
+  .dim__foot{ flex-direction:column; align-items:flex-start; gap:12px; }
+  .dim__hint{ display:none; }
+  .dim__label{ left:8px; bottom:8px; padding:5px 10px 5px 9px; gap:6px; font-size:11px; }
+}
+
+/* no scroll scene: the six services stand still at full size */
+@media (prefers-reduced-motion:reduce){
+  .dim__track{ height:100vh; height:100svh; }
+}

@@ -3,6 +3,8 @@ import SiteBody from "@/components/SiteBody";
 import JsonLd from "@/components/JsonLd";
 import { STUDIO, WEBSITE } from "@/lib/schema";
 import "./globals.css";
+// The "Design in Motion" carousel (components/MotionShowcase.tsx).
+import "./showcase.css";
 // Phone-only refinements shared by every route; after the page sheet so it wins.
 import "./mobile.css";
 // Site-wide aqua accent; after the page sheet and mobile.css so it wins.

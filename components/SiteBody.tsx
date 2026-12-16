@@ -1,7 +1,8 @@
 "use client";
 
 import Script from "next/script";
-import { SITE_BODY_HTML } from "./siteMarkup";
+import MotionShowcase from "./MotionShowcase";
+import { SITE_BODY_BOTTOM, SITE_BODY_TOP } from "./siteMarkup";
 
 /**
  * The original page was a hand-tuned static HTML/CSS/vanilla-JS build (custom
@@ -41,7 +42,11 @@ export default function SiteBody() {
           ].join(""),
         }}
       />
-      <div dangerouslySetInnerHTML={{ __html: SITE_BODY_HTML }} />
+      <div dangerouslySetInnerHTML={{ __html: SITE_BODY_TOP }} />
+      {/* "Design in Motion": the scroll-driven card carousel straight after
+          the first screen. Its six closing cards link into /motion. */}
+      <MotionShowcase />
+      <div dangerouslySetInnerHTML={{ __html: SITE_BODY_BOTTOM }} />
       <Script src="/scripts/main.js" strategy="afterInteractive" />
       <Script src="/scripts/crown.js" strategy="afterInteractive" />
       <Script src="/scripts/fluid.js" strategy="afterInteractive" />
