@@ -642,3 +642,23 @@
     -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
   }
 }
+
+/* SEO Packages stage: an LA skyline at dusk behind the glass cards, washed
+   in the section's deep teal so it still reads as its own section. */
+@media (min-width:861px){
+  #seo.sec{
+    background:
+      linear-gradient(180deg, rgba(11,31,30,.9) 0%, rgba(11,31,30,.6) 30%, rgba(11,31,30,.6) 70%, rgba(11,31,30,.94) 100%),
+      url("/images/stock/la-skyline.webp") center 60%/cover no-repeat,
+      #0b1f1e;
+  }
+  #seo .packs .pack:not([aria-expanded="true"])::after{ opacity:.25; }
+  /* match the Marketing Packages bar: padded, rounded, full hairline */
+  #seo .seo-band__foot{
+    margin-top:clamp(16px,2.2vh,26px);
+    padding:clamp(16px,1.9vw,22px) clamp(18px,2.3vw,28px);
+    border:1px solid rgba(246,244,241,.16); border-radius:var(--r-lg);
+    background:rgba(246,244,241,.07); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  }
+  #seo .seo-band__foot p{ font-size:14px; line-height:1.5; }
+}
