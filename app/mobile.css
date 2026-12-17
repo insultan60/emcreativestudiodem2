@@ -567,3 +567,78 @@
 .tplh:hover .tplh__go svg{ transform:none; }
 .tplh__peek{ white-space:nowrap; left:16px; bottom:16px; transform:translateY(12px); }
 @media (hover:hover){ .tplh:hover .tplh__peek{ transform:none; } }
+
+/* Plan + SEO carousel cards as glass: translucent tint, frosted blur of the
+   starfield behind, a white sheen across the top and a light hairline edge.
+   Tints stay dense enough that the espresso ink keeps its contrast. */
+@media (min-width:861px){
+  .packs .pack{
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+            backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid rgba(255,255,255,.22);
+  }
+  .packs .pack:nth-child(1){
+    background:
+      linear-gradient(155deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 40%),
+      linear-gradient(160deg, rgba(110,76,40,.72) 0%, rgba(59,41,18,.78) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 40px 80px -30px rgba(0,0,0,.8);
+  }
+  .packs .pack:nth-child(2){
+    background:
+      linear-gradient(155deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 42%),
+      linear-gradient(160deg, rgba(227,243,241,.86) 0%, rgba(185,220,216,.80) 55%, rgba(156,201,196,.76) 100%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+            backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid rgba(255,255,255,.6);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 40px 80px -30px rgba(0,0,0,.8);
+  }
+  .packs .pack:nth-child(3){
+    background:
+      linear-gradient(155deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 42%),
+      linear-gradient(160deg, rgba(239,224,207,.84) 0%, rgba(220,195,168,.78) 100%);
+    border:1px solid rgba(255,255,255,.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 40px 80px -30px rgba(0,0,0,.8);
+  }
+  .packs .pack[aria-expanded="true"]{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 70px 120px -30px rgba(0,0,0,.95), 0 0 80px -10px rgba(214,198,180,.35);
+  }
+  #seo .packs .pack[aria-expanded="true"]{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 70px 120px -30px rgba(0,0,0,.95), 0 0 80px -10px rgba(126,196,188,.35);
+  }
+  /* side cards: lighter dimming so the glass still shows */
+  .packs .pack:not([aria-expanded="true"])::after{ opacity:.38; }
+}
+
+/* Marketing Packages stage: the warm cafe photo behind the glass cards,
+   darkened so the headline and the cards stay readable. The row is tall
+   enough now for the open Signature card, which used to spill into the
+   CTA bar below. */
+@media (min-width:861px){
+  #packages.sec{
+    background:
+      linear-gradient(180deg, rgba(18,12,7,.88) 0%, rgba(18,12,7,.55) 30%, rgba(18,12,7,.55) 70%, rgba(18,12,7,.92) 100%),
+      url("/images/packages-bg.webp") center/cover no-repeat,
+      #120c07;
+  }
+  .packs{ height:clamp(640px,72vh,700px); margin-bottom:clamp(20px,3vh,36px); }
+  #packages .packs .pack:nth-child(1){
+    background:
+      linear-gradient(155deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 40%),
+      linear-gradient(160deg, rgba(110,76,40,.55) 0%, rgba(59,41,18,.62) 100%);
+  }
+  #packages .packs .pack:nth-child(2){
+    background:
+      linear-gradient(155deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 42%),
+      linear-gradient(160deg, rgba(227,243,241,.78) 0%, rgba(185,220,216,.7) 55%, rgba(156,201,196,.66) 100%);
+  }
+  #packages .packs .pack:nth-child(3){
+    background:
+      linear-gradient(155deg, rgba(255,255,255,.4) 0%, rgba(255,255,255,0) 42%),
+      linear-gradient(160deg, rgba(239,224,207,.74) 0%, rgba(220,195,168,.66) 100%);
+  }
+  #packages .packs .pack:not([aria-expanded="true"])::after{ opacity:.25; }
+  #packages .packs-cta{
+    background:rgba(246,244,241,.07);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  }
+}
