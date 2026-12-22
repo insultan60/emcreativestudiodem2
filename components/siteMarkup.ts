@@ -136,9 +136,13 @@ export const SITE_BODY_TOP = `
         <span>Book a 30-min call</span>
         <i aria-hidden="true"><svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></i>
       </a>
-      <p class="hv3__promise">Free 30-minute audit. You leave with three quick wins, and there's no pitch deck.</p>
-      <p class="hv3__proof">Trusted by LA real estate, hospitality and local brands</p>
-      <a class="hv3__soft" href="#quiz">Not ready to talk? Find your plan in 60 seconds &rarr;</a>
+      <ul class="hv3__promise" aria-label="What the call includes">
+        <li>Free audit</li><li>3 quick wins</li><li>No pitch deck</li>
+      </ul>
+      <div class="hv3__after">
+        <p class="hv3__proof">Trusted by LA real estate, hospitality &amp; local brands</p>
+        <a class="hv3__soft" href="#quiz">Not ready to talk? <b>Find your plan in 60s</b> <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
 
     <button class="hv3__case hv3__reel" type="button" data-reel-open data-hot aria-label="Play the studio reel">
