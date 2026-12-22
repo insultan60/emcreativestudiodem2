@@ -498,3 +498,69 @@ html.reel-lock .sticky-book{ opacity:0; pointer-events:none; }
   font-size:clamp(2.9rem,6vw,6rem);
 }
 .hero--v3 .hv3__hl .tint{ font-family:"Fraunces", Georgia, serif; font-style:italic; font-weight:500; font-synthesis:none; letter-spacing:-0.02em; }
+
+/* ---- Smoother load: hero pieces wait for the crown to dock, then ease in ----
+   They used to start on page load, finish behind the hidden intro and pop in
+   when it ended. Now they start on .hero-revealed, staggered after the words. */
+.hero--v3 .hv3__side, .hero--v3 .hv3__case, .hero--v3 .hv3__stat, .hero--v3 .hv3__pill{
+  opacity:0; animation:none;
+}
+body.hero-revealed .hero--v3 .hv3__side,
+body.hero-revealed .hero--v3 .hv3__case,
+body.hero-revealed .hero--v3 .hv3__stat,
+body.hero-revealed .hero--v3 .hv3__pill{
+  animation:hv3Soft 1300ms cubic-bezier(.16,1,.3,1) both;
+}
+body.hero-revealed .hero--v3 .hv3__side{ animation-delay:950ms; }
+body.hero-revealed .hero--v3 .hv3__case{ animation-delay:1150ms; }
+body.hero-revealed .hero--v3 .hv3__stat{ animation-delay:1300ms; }
+body.hero-revealed .hero--v3 .hv3__pill{ animation-delay:1500ms; }
+@keyframes hv3Soft{
+  from{ opacity:0; translate:0 22px; filter:blur(6px); }
+  60%{ filter:blur(0); }
+  to{ opacity:1; translate:0 0; filter:none; }
+}
+/* the crown glides home on a longer, gentler curve and fades back slower */
+.hero--v3 .liquid__stage, .liquid__stage{ transition:transform 1500ms cubic-bezier(.65,.05,.25,1); }
+.liquid__art{ transition:opacity 1400ms cubic-bezier(.4,0,.2,1); }
+/* the fluid layer fades up instead of switching on */
+.hv3__reveal{ animation:hv3Fade 1600ms ease 400ms both; }
+@keyframes hv3Fade{ from{ opacity:0; } to{ opacity:1; } }
+@media (prefers-reduced-motion:reduce){
+  .hero--v3 .hv3__side, .hero--v3 .hv3__case, .hero--v3 .hv3__stat, .hero--v3 .hv3__pill{ opacity:1; animation:none !important; }
+}
+
+/* ---- Fluid reveal sits ABOVE the crown (.liquid z1) but under the copy ----
+   .hv3__bg was its own z:-1 stacking context, which trapped the reveal under
+   the crown. Flattening it lets the reveal stack in the hero itself. */
+.hero--v3 .hv3__bg{ z-index:auto; }
+.hero--v3 .hv3__glow, .hero--v3 .hv3__crown{ z-index:0; }
+.hero--v3 .hv3__reveal{ z-index:2; }
+.hero--v3 .hv3{ position:relative; z-index:3; }
+
+/* ---- Hero side + stat typography pass ----
+   One voice: serif for statements, sans for support, a single left edge,
+   ink tones instead of washed greys, and a clear size/weight ladder. */
+.hero--v3 .hv3__lede{
+  font-size:clamp(16px,1.2vw,18px); line-height:1.5; font-weight:450;
+  color:color-mix(in srgb, var(--cocoa,#2a1d12) 78%, transparent);
+  max-width:32ch; text-wrap:pretty; letter-spacing:-.005em; margin-bottom:28px;
+}
+.hero--v3 .hv3__promise{ flex-wrap:nowrap; gap:14px; font-size:12.5px; font-weight:600; letter-spacing:.01em; white-space:nowrap; margin-top:18px; }
+.hero--v3 .hv3__promise li{ gap:6px; }
+.hero--v3 .hv3__promise li::before{ width:14px; height:14px; }
+.hero--v3 .hv3__after{ margin-top:22px; padding-top:16px; gap:10px; }
+.hero--v3 .hv3__proof{ font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:color-mix(in srgb, var(--cocoa,#2a1d12) 45%, transparent); line-height:1.5; }
+.hero--v3 .hv3__soft{ font-size:14px; color:color-mix(in srgb, var(--cocoa,#2a1d12) 70%, transparent); }
+
+/* stat: faces, then a serif statement, then a quiet sans line; left edge */
+.hero--v3 .hv3__stat{ display:flex; flex-direction:column; align-items:flex-start; text-align:left; max-width:300px; }
+.hero--v3 .hv3__faces{ order:-1; margin:0 0 14px 10px; }
+.hero--v3 .hv3__faces img{ width:34px; height:34px; }
+.hero--v3 .hv3__stat p{
+  font-family:"Fraunces", Georgia, serif; font-weight:500; font-size:clamp(1.6rem,2.3vw,2.15rem);
+  letter-spacing:-.02em; line-height:1.05; color:var(--cocoa,#2a1d12); text-wrap:balance;
+}
+.hero--v3 .hv3__stat p b{ font-style:italic; font-weight:600; color:var(--moss-deep,#66733f); }
+.hero--v3 .hv3__stat > span:not(.hv3__faces){ margin-top:8px; font-size:13.5px; line-height:1.45; max-width:30ch; text-wrap:pretty; color:color-mix(in srgb, var(--cocoa,#2a1d12) 62%, transparent); }
+@media (max-width:380px){ .hero--v3 .hv3__promise{ flex-wrap:wrap; white-space:normal; } }

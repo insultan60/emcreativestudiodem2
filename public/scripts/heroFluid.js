@@ -2,7 +2,9 @@
    gradient subtract). The cursor splats velocity + dye; dye is thresholded into a hard organic mask that
    reveals the background photo. Based on the approach of Pavel Dobryakov's WebGL-Fluid-Simulation (MIT). */
 (function(){
+function boot(){
   var hero=document.querySelector('.hero--v3'), host=hero&&hero.querySelector('.hv3__reveal');
+  if(host&&host.querySelector('canvas')) return;
   if(!host||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   var IMG='/images/hero-shot.webp', hl=hero.querySelector('.hv3__hl');
   var cv=document.createElement('canvas'); host.innerHTML=''; host.appendChild(cv);
@@ -77,8 +79,8 @@
     gl.useProgram(P.show.p); bind(P.show.u.D,dye.r.t,0); bind(P.show.u.I,img,1);
     var ca=ar, ia=iw/ih, sx=1, sy=1; if(ca>ia) sy=ia/ca; else sx=ca/ia;
     gl.uniform2f(P.show.u.sc,sx,sy); gl.uniform2f(P.show.u.of,0,0);
-    var hb=hero.getBoundingClientRect(), tb=hl?hl.getBoundingClientRect():null;
-    if(tb) gl.uniform4f(P.show.u.hr,(tb.left-hb.left)/hb.width,1-(tb.bottom-hb.top)/hb.height,(tb.right-hb.left)/hb.width,1-(tb.top-hb.top)/hb.height); else gl.uniform4f(P.show.u.hr,-1,-1,-1,-1);
+    var hb=hero.getBoundingClientRect(), tb=null; if(hl){ try{ var rg=document.createRange(); rg.selectNodeContents(hl); tb=rg.getBoundingClientRect(); }catch(_){ tb=hl.getBoundingClientRect(); } if(tb&&!tb.width) tb=null; }
+    if(false&&tb) gl.uniform4f(P.show.u.hr,(tb.left-hb.left)/hb.width,1-(tb.bottom-hb.top)/hb.height,(tb.right-hb.left)/hb.width,1-(tb.top-hb.top)/hb.height); else gl.uniform4f(P.show.u.hr,-1,-1,-1,-1);
     gl.clearColor(0,0,0,0); gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,cv.width,cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
     draw(null); gl.disable(gl.BLEND);
   }
@@ -91,7 +93,12 @@
   }
   hero.addEventListener('pointermove',function(e){ var b=hero.getBoundingClientRect();
     mx=(e.clientX-b.left)/b.width; my=1-(e.clientY-b.top)/b.height; if(lx<0){lx=mx;ly=my;}
-    on=!e.target.closest('a,button,.hv3__side,.hv3__stat,.hv3__case'); host.style.opacity=1;
+    on=!e.target.closest('a,button,input,.hv3__case'); host.style.opacity=1;
     if(!run) run=requestAnimationFrame(frame); });
   hero.addEventListener('pointerleave',function(){ on=0; lx=-1; });
+}
+/* React can rebuild the hero's HTML after this runs (hydration), which drops the canvas.
+   Boot now, then re-check for a while and re-attach if the canvas has gone. */
+boot(); var n=0, iv=setInterval(function(){ boot(); if(++n>30) clearInterval(iv); }, 500);
+addEventListener('load', boot);
 })();

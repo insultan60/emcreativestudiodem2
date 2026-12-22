@@ -48,7 +48,7 @@ if (hl) {
   hl.textContent = '';
   parts.forEach(p => hl.appendChild(p));
   [...hl.querySelectorAll('.w > i')].forEach((i,n) => {
-    i.style.animationDelay = ((hl.closest('.hero--v3') ? 900 : 320) + n*52) + 'ms'; /* v3: the crown draws first */
+    i.style.animationDelay = ((hl.closest('.hero--v3') ? 300 : 320) + n*70) + 'ms'; /* v3: the crown draws first */
   });
   /* the line is held back by html.js-words until this point, so that the
      unsplit text is never painted - see the stylesheet */
