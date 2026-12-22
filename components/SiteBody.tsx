@@ -38,7 +38,14 @@ export default function SiteBody() {
             // its release does not depend on any external script loading.
             // main.js has its own 9s net for nav-boot; this is deliberately
             // shorter, because the cost of holding it is higher.
-            "setTimeout(function(){d.classList.remove('intro-lock');},5000);",
+            // Never hold a visitor who is trying to move: any wheel, touch,
+            // key or click releases the lock at once (the crown keeps
+            // playing), and the net itself is short. Repeat visits in the
+            // same session are not locked at all.
+            "var rel=function(){d.classList.remove('intro-lock');};",
+            "try{if(sessionStorage.getItem('emIntro'))rel();sessionStorage.setItem('emIntro','1');}catch(e){}",
+            "['wheel','touchstart','keydown','pointerdown'].forEach(function(t){addEventListener(t,rel,{once:true,passive:true});});",
+            "setTimeout(rel,2500);",
           ].join(""),
         }}
       />
@@ -47,11 +54,13 @@ export default function SiteBody() {
           the first screen. Its six closing cards link into /motion. */}
       <MotionShowcase />
       <div dangerouslySetInnerHTML={{ __html: SITE_BODY_BOTTOM }} />
+      <Script src="/scripts/smoothScroll.js" strategy="afterInteractive" />
       <Script src="/scripts/main.js" strategy="afterInteractive" />
       <Script src="/scripts/crown.js" strategy="afterInteractive" />
-      <Script src="/scripts/fluid.js" strategy="afterInteractive" />
+      <Script src="/scripts/heroFluid.js" strategy="afterInteractive" />
+      {/* fluid.js retired with the hero rebuild: its two canvases are gone. */}
       <Script src="/scripts/grid.js" strategy="afterInteractive" />
-      <Script src="/scripts/shot.js" strategy="afterInteractive" />
+      {/* shot.js retired: the photo plate under the hero was removed. */}
       {/* Rolls the stat figures into place. Replaces their text with
           digit columns, so it has to run after the markup is in. */}
       <Script src="/scripts/odometer.js" strategy="afterInteractive" />

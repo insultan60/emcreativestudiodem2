@@ -16,11 +16,11 @@ export default function Snow() {
   return (
     <Snowfall
       color="#ffffff"
-      snowflakeCount={90}
+      snowflakeCount={45}
       radius={[0.6, 2.4]}
       speed={[0.4, 1.4]}
       wind={[-0.4, 0.8]}
-      style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", zIndex: 9999, pointerEvents: "none", opacity: 0.85 }}
+      style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", zIndex: 9999, pointerEvents: "none", opacity: 0.6 }}
     />
   );
 }

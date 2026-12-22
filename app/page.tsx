@@ -9,6 +9,8 @@ import "./showcase.css";
 import "./mobile.css";
 // Site-wide aqua accent; after the page sheet and mobile.css so it wins.
 import "./accent.css";
+// New split hero (crown seal + proof cards); last so it wins.
+import "./hero.css";
 
 // Deliberately here and not in the root layout: metadata set on a layout is
 // inherited by every route that does not override it, so a canonical up there

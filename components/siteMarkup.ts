@@ -118,152 +118,48 @@ export const SITE_BODY_TOP = `
        so the copy stays clear of it. -->
   <div class="atmos__veil" aria-hidden="true"></div>
   <div class="atmos__weave" aria-hidden="true"></div>
-
-<section class="hero" id="top">
-
-  <!-- The crown draws itself on: one stroke, run as a dash offset, used as a
-       mask over the artwork so the 3D form appears along the line rather than
-       fading in. The mask stroke is deliberately fatter than the tube, so the
-       finished copy (.crown-draw__full) settles in underneath at the end to
-       guarantee every tip and outer bend is covered. Both <image>s point at
-       the same file, which is the transparent-background crown the hero
-       already used - the source animation carried its own painted backdrop
-       and that is exactly what has been dropped here. -->
-  <div class="liquid liquid--a" aria-hidden="true">
-    <!-- .liquid__stage exists only so the intro has a transform of its own.
-         .liquid (parallax) and .liquid__inner (the float loop, which carries
-         the mark's 12deg resting tilt) are both written every frame by
-         main.js; putting the intro on either would mean fighting it, and
-         putting it further in would mean translating along the tilted axes. -->
-    <div class="liquid__stage">
-    <div class="liquid__inner">
-      <div class="liquid__art">
-        <svg class="crown-draw" viewBox="0 0 900 625" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <mask id="crownDraw" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="625">
-              <rect width="900" height="625" fill="#000"/>
-              <!-- Authored against a square 1254 board; this transform lands it
-                   on the tightly-cropped 900x625 artwork (fitted to the crown's
-                   own alpha, mean coverage .84 along the centreline).
-                   The width is measured, not eyeballed: the path is a smooth
-                   bezier and it cuts the corners, so at every sharp bend the
-                   tube's outer edge sits further from the centreline than the
-                   stroke reaches. At 115 that left 1.3% of the artwork behind
-                   as white nicks along the outer bends, which stayed on screen
-                   until the clean copy settled. 142 covers 99.91%.
-                   The caps are BUTT, not round. A round cap paints a disc of
-                   half the stroke width even where the dash has zero length,
-                   and the dash sits at zero length on the path's last point
-                   for the whole draw - so a 71-unit disc of artwork was being
-                   revealed at 336,832, which lands on the tip of the left
-                   spike's tail. That showed as a loose droplet beside the
-                   mark from before the draw even started. Measured at the
-                   first frame: 14,414 stray pixels with round, 31 with butt,
-                   and butt covers more of the artwork at full draw, not
-                   less.
-
-                   The black below it is the other half of the fix. Reversing
-                   the draw put the tail's tip at the START of the stroke,
-                   where it is attached from frame one - but it moved the same
-                   fault to the other end. The path's opening point is the
-                   swoosh's own tip, now the last thing drawn, and the swoosh's
-                   curl passes that tip's artwork at 29.5px on the way round
-                   while the brush reaches 64. So from about three quarters of
-                   the way through, a sliver of the tip sat loose below the
-                   mark until the line finally arrived: the droplet again, on
-                   the other side. No brush width fixes that one - it would
-                   have to drop under 56 to clear 29.5px, and at 56 it no
-                   longer covers the tube it is tracing. Measured both ends the
-                   same way: the tail's tip has 48.3px of clearance and the
-                   swoosh's has 29.5px, so direction alone can only ever
-                   rescue one of them.
-                   Hence the mask paints black back over the stretch the
-                   stroke has not reached yet, and retreats in step with it -
-                   88 wide, which covers that tube whole and stays well inside
-                   the 58.6px at which any other part of the path comes near
-                   it, so it cannot bite a neighbouring strand.
-
-                   "M 813.33 922.40 L 790 928" is a 24-unit lead-in along the
-                   start tangent, and it replaces a black disc that used to
-                   sit at the path's end. The artwork's tip does not stop
-                   where the path stopped: walking the alpha out from the end
-                   point, ink runs a further 21 units, and a butt cap paints
-                   nothing past the final point, so the stroke could never
-                   reach it. The disc hid that ink until the last moment.
-                   That disc was the ending fault. It could not lift early -
-                   the ink under it only joins the body of the mark at 2550ms
-                   of 2600 - and it could not fade, because a half-faded
-                   black cap is a half-transparent crown. So it stepped off
-                   whole: 811px, 45x25 units, 5% of the crown's width, in a
-                   single frame, after 160ms in which the fat brush and the
-                   ease-out between them revealed 10 new pixels. The draw
-                   stopped, and then the tip was simply there.
-                   The lead-in removes the cause instead of covering it. The
-                   stroke sweeps the overhang like any other part of the
-                   mark, so the tip is drawn on rather than uncovered, and
-                   nothing has to be held back for it. Measured over the
-                   whole draw: 0 loose pixels at every frame, 0 pixels lost
-                   against the old mask, the same 143273 covered at the end,
-                   and a last second that tapers +842, +498, +220, +38
-                   instead of stalling and then dumping.
-                   24 is the number to re-measure if the artwork changes. It
-                   is bounded on both sides: shorter and the far end of the
-                   overhang is still loose (141px at 12 units), longer and
-                   the lead-in leaves the tube. -->
-              <path class="crown-draw__rev" pathLength="1000"
-                    transform="translate(-176.672,-253.044) scale(0.902614)"
-                    d="M 813.33 922.40 L 790 928 C 690 952, 500 962, 420 895 C 372 855, 392 792, 470 776 C 570 756, 720 820, 812 866 C 852 887, 878 912, 898 936 L 1141 546 C 1090 620, 985 645, 940 620 C 908 602, 898 569, 898 528 C 880 570, 820 630, 795 648 C 775 600, 770 450, 772 320 C 745 400, 700 560, 655 620 C 640 642, 618 652, 600 645 C 560 630, 500 560, 452 458 C 425 512, 390 552, 335 604 C 300 552, 250 480, 215 432 C 240 530, 300 720, 336 832"
-                    fill="none" stroke="#fff" stroke-width="142"
-                    stroke-linecap="butt" stroke-linejoin="round"/>
-<path class="crown-draw__tip" pathLength="1000"
-                    transform="translate(-176.672,-253.044) scale(0.902614)"
-                    d="M 813.33 922.40 L 790 928 C 690 952, 500 962, 420 895 C 372 855, 392 792, 470 776 C 570 756, 720 820, 812 866 C 852 887, 878 912, 898 936 L 1141 546 C 1090 620, 985 645, 940 620 C 908 602, 898 569, 898 528 C 880 570, 820 630, 795 648 C 775 600, 770 450, 772 320 C 745 400, 700 560, 655 620 C 640 642, 618 652, 600 645 C 560 630, 500 560, 452 458 C 425 512, 390 552, 335 604 C 300 552, 250 480, 215 432 C 240 530, 300 720, 336 832"
-                    fill="none" stroke="#000" stroke-width="88"
-                    stroke-linecap="butt" stroke-linejoin="round"/>
-              <!-- The lead-in's own patch. 44, not 88: the clearance from the
-                   path to the curl above is 43 units at the tip and tightens
-                   along the lead-in, and 88 (half-width 39.7) bites a notch
-                   out of the curl the whole way through the draw. 44 covers
-                   this stretch of tube - half-width 19.9 against the tube's
-                   17.5 - and cannot reach the curl. It hands over to the 88
-                   above at the old path start, and retreats over the last
-                   225ms as the line sweeps the tip. -->
-              <path class="crown-draw__tipin" pathLength="1000"
-                    transform="translate(-176.672,-253.044) scale(0.902614)"
-                    d="M 813.33 922.40 L 790 928 C 690 952, 500 962, 420 895 C 372 855, 392 792, 470 776 C 570 756, 720 820, 812 866 C 852 887, 878 912, 898 936 L 1141 546 C 1090 620, 985 645, 940 620 C 908 602, 898 569, 898 528 C 880 570, 820 630, 795 648 C 775 600, 770 450, 772 320 C 745 400, 700 560, 655 620 C 640 642, 618 652, 600 645 C 560 630, 500 560, 452 458 C 425 512, 390 552, 335 604 C 300 552, 250 480, 215 432 C 240 530, 300 720, 336 832"
-                    fill="none" stroke="#000" stroke-width="44"
-                    stroke-linecap="butt" stroke-linejoin="round"/>
-            </mask>
-          </defs>
-          <image class="crown-draw__ink" href="/images/crown.webp"
-                 x="0" y="0" width="900" height="625" mask="url(#crownDraw)"/>
-          <image class="crown-draw__full" href="/images/crown.webp"
-                 x="0" y="0" width="900" height="625"/>
-        </svg>
-      </div>
-      <div class="liquid__sheen"></div>
-    </div>
-    </div>
+<div class="hv3-stage"><div class="hv3-stage__marq" aria-hidden="true"><div><span>Brands that earn their crown &middot; Social &middot; Ads &middot; Content &middot; SEO &middot; </span><span>Brands that earn their crown &middot; Social &middot; Ads &middot; Content &middot; SEO &middot; </span></div></div>
+<section class="hero hero--v3" id="top">
+  <!-- The crown is the hero's backdrop: one large mark, drawn on once,
+       then drifting slowly. Decorative, so hidden from assistive tech. -->
+  <div class="hv3__bg" aria-hidden="true"><div class="hv3__reveal"></div>
+    <div class="hv3__glow"></div>
+    <img class="hv3__crown" src="/images/crown.webp" alt="" width="900" height="625" fetchpriority="high">
   </div>
 
-  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hv3">
+    <h1 class="hero__hl hv3__hl" data-words>Brands that earn <em class="tint">their crown.</em></h1>
 
-  <div class="hero__inner">
-    <span class="eyebrow">Based in Los Angeles</span>
+    <div class="hv3__side">
+      <p class="hv3__lede">Social, ads, content and SEO from one boutique LA team that knows real estate and local business.</p>
+      <a class="hv3__cta" href="/contact#book" data-book data-hot>
+        <span>Book a 30-min call</span>
+        <i aria-hidden="true"><svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></i>
+      </a>
+      <p class="hv3__promise">Free 30-minute audit. You leave with three quick wins, and there's no pitch deck.</p>
+      <p class="hv3__proof">Trusted by LA real estate, hospitality and local brands</p>
+      <a class="hv3__soft" href="#quiz">Not ready to talk? Find your plan in 60 seconds &rarr;</a>
+    </div>
 
-    <h1 class="hero__hl" data-words>Brands that earn <em class="tint">their <span id="crownWord">crown</span></em></h1>
+    <button class="hv3__case hv3__reel" type="button" data-reel-open data-hot aria-label="Play the studio reel">
+      <span class="hv3__reel-media">
+        <video src="/video/em-website.mp4" poster="/images/shot-still-sm.webp" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+        <i class="hv3__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i>
+      </span>
+      <b>Watch our reel</b>
+      <span>One minute of what we make for our clients</span>
+    </button>
 
-    <!-- Phones only (display:none above 720px). The figures are the stats
-         section's own, so if those change, change these with them. -->
-    <ul class="hero__proof" aria-label="The studio at a glance">
-      <li><b>6</b> marketing disciplines</li>
-      <li><b>98%</b> retention</li>
-      <li><b>7 yrs</b> in LA</li>
-    </ul>
+    <div class="hv3__stat">
+      <p><b>98%</b> of clients stay</p>
+      <span>year after year, from solo agents to growing brands</span>
+      <span class="hv3__faces" aria-hidden="true">
+        <img src="/images/clients/andrew-liberty.webp" alt="" title="Andrew Liberty" width="80" height="80"><img src="/images/clients/kristin-neithercut.webp" alt="" title="Kristin Neithercut" width="80" height="80"><img src="/images/clients/stacey-leahy.webp" alt="" title="Stacey Leahy" width="80" height="80">
+      </span>
+    </div>
   </div>
-
-
 </section>
+</div>
 
 <!-- ====================== HERO SHOT ======================
      Sits directly under the hero and opens out as you scroll: the plate
@@ -272,44 +168,7 @@ export const SITE_BODY_TOP = `
      up over it. The stage is sticky inside a tall track, so the scroll
      distance drives the growth instead of moving the plate down the page.
      ======================================================= -->
-<section class="shot" id="shot" data-scroll-open>
-  <div class="shot__track" data-scroll-track>
-    <div class="shot__stage">
-      <figure class="shot__frame">
-        <img
-          class="shot__img"
-          src="/images/shot-still.webp"
-          srcset="/images/shot-still-sm.webp 800w, /images/shot-still.webp 1360w"
-          sizes="100vw"
-          width="1360" height="907"
-          alt="A sunlit studio meeting room: a long oak table under rattan pendants, velvet chairs, large plants and a wall of windows onto the hills"
-          decoding="async">
-        <!-- second fluid field, over the photograph rather than the paper.
-             Sits before the veil so the veil still darkens everything under
-             the copy; both rely on DOM order, so nothing here takes a
-             z-index (giving the canvas one would lift it over both). -->
-        <canvas class="shot__fluid" id="shotFluid" aria-hidden="true"></canvas>
-        <div class="shot__veil" aria-hidden="true"></div>
-        <figcaption class="shot__copy">
-          <!-- Each word carries its index so the reveal can sweep across the
-               line as the plate opens, rather than the whole block fading at
-               once. The wipe is a function of scroll progress, so it tracks
-               the scroll instead of running on its own clock. -->
-          <p class="shot__lede">
-            <strong><span class="w" style="--i:0">Search,</span> <span class="w" style="--i:1">web</span> <span class="w" style="--i:2">design</span> <span class="w" style="--i:3">and</span> <span class="w" style="--i:4">brand</span> <span class="w" style="--i:5">systems</span></strong>
-            <span class="w" style="--i:6">for</span> <span class="w" style="--i:7">companies</span> <span class="w" style="--i:8">that</span> <span class="w" style="--i:9">refuse</span> <span class="w" style="--i:10">to</span> <span class="w" style="--i:11">blend</span> <span class="w" style="--i:12">in.</span>
-          </p>
-          <div class="shot__acts">
-            <a class="btn btn--paper" href="/contact#book" data-hot>
-              Book a 30-minute call <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="/work" data-hot>See the work</a>
-          </div>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
+
 </div><!-- /.atmos -->
 `;
 
@@ -334,7 +193,7 @@ export const SITE_BODY_BOTTOM = `
 </section>
 
 <!-- =========================== SERVICES ======================== -->
-<section class="sec sec--linen" id="services">
+<div class="svc-stage"><section class="sec sec--linen" id="services">
   <div class="wrap svc">
 
     <div class="deck armed" id="deck">
@@ -404,7 +263,7 @@ export const SITE_BODY_BOTTOM = `
     </div>
 
   </div>
-</section>
+</section></div>
 
 <!-- ============================== SHOWREEL ============================ -->
 <!-- Sits between the services index and the process timeline: the reader has
@@ -510,7 +369,7 @@ export const SITE_BODY_BOTTOM = `
 <section class="sec" id="quiz" style="padding-block:clamp(60px,9vh,110px);">
   <div class="wrap" style="text-align:center;">
     <span class="eyebrow" style="margin-bottom:14px;">Quick Assessment</span>
-    <h2 class="h2" style="font-family:var(--serif,Georgia,serif);font-weight:400;font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.02em;text-align:center;max-width:none;margin-left:auto;margin-right:auto;">Find the Right Plan for You</h2>
+    <h2 class="h2" style="text-align:center;max-width:none;margin-left:auto;margin-right:auto;">Find the Right Plan for You</h2>
     <p class="lede" style="margin:12px auto 0;max-width:48ch;opacity:.6;">Answer three quick questions and we'll suggest the marketing plan that fits your business best.</p>
 
     <div id="quizCard" style="max-width:860px;margin:clamp(32px,5vh,56px) auto 0;background:rgba(214,198,180,.18);border-radius:var(--r-lg);padding:clamp(32px,4.5vw,56px);text-align:left;transition:opacity 200ms ease,transform 200ms ease;">
@@ -873,7 +732,7 @@ export const SITE_BODY_BOTTOM = `
     <div>
       <span class="eyebrow" data-rise>
         <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
-        Two slots open for Q4
+        Now booking January 2027
       </span>
       <h2 class="h2" data-rise>You are supposed to be great at your business. Not at ads.</h2>
     </div>
@@ -881,9 +740,15 @@ export const SITE_BODY_BOTTOM = `
       <a class="btn btn--dark" href="/contact#book" data-hot>
         Book a 30-minute call <svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg>
       </a>
+      <p class="cta-end__note">Free audit call &middot; three quick wins &middot; no obligation</p>
     </div>
   </div>
 </section>
+
+<a class="sticky-book" href="/contact#book" data-book data-hot aria-label="Book a free 30-minute call">
+  <span>Book a free call</span>
+  <i aria-hidden="true"><svg width="17" height="10" viewBox="0 0 17 10"><use href="#arw"/></svg></i>
+</a>
 
 <!-- ====================== BOOKING MODAL ======================= -->
 <!-- Opened by anything carrying data-book (the matcher's result CTA). The

@@ -24,8 +24,9 @@
   }
 
   var DUR = 850;
+  var from = null;
   function origin() {
-    var r = bubble.getBoundingClientRect();
+    var r = (from || bubble).getBoundingClientRect();
     modal.style.setProperty('--x', (r.left + r.width / 2) + 'px');
     modal.style.setProperty('--y', (r.top + r.height / 2) + 'px');
     modal.style.setProperty('--r', (r.width / 2) + 'px');
@@ -57,7 +58,7 @@
       modal.hidden = true;
       document.documentElement.classList.remove('reel-lock');
       if (preview) { var p = preview.play(); if (p && p.catch) p.catch(function () {}); }
-      bubble.focus();
+      (from || bubble).focus(); from = null;
     }, DUR);
   }
 
@@ -65,4 +66,9 @@
   close.addEventListener('click', shut);
   modal.addEventListener('click', function (e) { if (e.target === modal) shut(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+
+  /* any [data-reel-open] (e.g. the hero's reel card) opens the same player, growing from itself */
+  document.querySelectorAll('[data-reel-open]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); from = el; open(); });
+  });
 })();

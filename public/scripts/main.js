@@ -48,7 +48,7 @@ if (hl) {
   hl.textContent = '';
   parts.forEach(p => hl.appendChild(p));
   [...hl.querySelectorAll('.w > i')].forEach((i,n) => {
-    i.style.animationDelay = (320 + n*52) + 'ms';
+    i.style.animationDelay = ((hl.closest('.hero--v3') ? 900 : 320) + n*52) + 'ms'; /* v3: the crown draws first */
   });
   /* the line is held back by html.js-words until this point, so that the
      unsplit text is never painted - see the stylesheet */
@@ -315,6 +315,21 @@ if (deck) {
       o.unobserve(e.target);
     });
   }, {threshold:.3}).observe(deck);
+
+  /* scroll-driven: the services section pins and each service takes its turn */
+  const stage = deck.closest('.svc-stage');
+  if (stage && !RM && matchMedia('(min-width:901px)').matches) {
+    stage.classList.add('is-scrolly');
+    let tk = 0;
+    const onS = () => { tk = 0;
+      const b = stage.getBoundingClientRect(), run = stage.offsetHeight - innerHeight;
+      const p = Math.min(.999, Math.max(0, -b.top / run));
+      const i = Math.floor(p * n);
+      if (i !== active) { deck.classList.remove('armed'); go(i); }
+    };
+    addEventListener('scroll', () => { if (!tk) { tk = 1; requestAnimationFrame(onS); } }, {passive:true});
+    onS();
+  }
 
   if (FINE && !RM) {
     let tX = 0, tY = 0, sX = 0, sY = 0, raf = 0;
@@ -1092,4 +1107,44 @@ document.querySelectorAll('canvas[data-art]').forEach(cv => {
   }
 })();
 
+})();
+
+/* hero crown parallax (fluid reveal lives in /scripts/heroFluid.js) */
+(function(){
+  var h=document.querySelector('.hero--v3'), crown=h&&h.querySelector('.hv3__crown');
+  if(!crown||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  h.addEventListener('pointermove',function(e){ var b=h.getBoundingClientRect();
+    crown.style.setProperty('--tx',((e.clientX-b.left)/b.width-.5)*22+'px');
+    crown.style.setProperty('--ty',((e.clientY-b.top)/b.height-.5)*12+'px'); });
+  h.addEventListener('pointerleave',function(){ crown.style.setProperty('--tx','0px'); crown.style.setProperty('--ty','0px'); });
+})();
+
+/* hero scroll stage v2: shrink over the first half, hold, then fade back as the next section slides up */
+(function(){
+  var st=document.querySelector('.hv3-stage'), h=st&&st.querySelector('.hero--v3'), mq=st&&st.querySelector('.hv3-stage__marq');
+  if(!h||matchMedia('(max-width:720px),(prefers-reduced-motion:reduce)').matches) return;
+  var cur=0, tgt=0, raf=0;
+  function ss(x){ x=Math.min(1,Math.max(0,x)); return x*x*(3-2*x); }
+  function target(){ var b=st.getBoundingClientRect(), run=st.offsetHeight-innerHeight; return Math.min(1,Math.max(0,-b.top/run)); }
+  function loop(){ cur+=(tgt-cur)*.22; if(Math.abs(tgt-cur)<.0008) cur=tgt;
+    var p=ss(cur/.5), q=ss((cur-.72)/.28);
+    h.style.setProperty('--p',p.toFixed(4)); h.style.setProperty('--q',q.toFixed(3)); if(mq) mq.style.setProperty('--q',q.toFixed(3));
+    raf=cur===tgt?0:requestAnimationFrame(loop); }
+  function kick(){ tgt=target(); if(!raf) raf=requestAnimationFrame(loop); }
+  addEventListener('scroll',kick,{passive:true}); addEventListener('resize',kick); kick();
+})();
+
+/* Sticky booking pill: shows once the hero is past, hides while the closing CTA or footer is on screen */
+(function(){
+  var b=document.querySelector('.sticky-book'); if(!b) return;
+  var hero=document.querySelector('.hv3-stage')||document.getElementById('top');
+  var end=document.getElementById('contact'), foot=document.querySelector('footer');
+  var past=false, near=false;
+  function set(){ b.classList.toggle('is-on', past && !near); }
+  if(!('IntersectionObserver' in window)){ b.classList.add('is-on'); return; }
+  if(hero) new IntersectionObserver(function(e){ past=!e[0].isIntersecting && e[0].boundingClientRect.top<0; set(); }).observe(hero);
+  else { past=true; set(); }
+  var seen=new Map();
+  var io=new IntersectionObserver(function(es){ es.forEach(function(x){ seen.set(x.target,x.isIntersecting); }); near=false; seen.forEach(function(v){ if(v) near=true; }); set(); });
+  if(end) io.observe(end); if(foot) io.observe(foot);
 })();

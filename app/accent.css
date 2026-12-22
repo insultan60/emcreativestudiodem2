@@ -125,3 +125,79 @@ section:nth-of-type(even).sec, section:nth-of-type(even).quote{ --glow-at: 0% 60
   .foot__body > :nth-child(4){ grid-column:1 / -1; }
   .foot__body li a{ font-size:14px; }
 }
+
+/* ==================================================================
+   AUDIT FIXES (Dec 2026) - readability, overflow and rhythm.
+   Faint text was set with opacity on top of tinted cards, which landed
+   between 1.5:1 and 3.5:1. These lift it to WCAG AA (4.5:1 body, 3:1
+   large) without changing the palette: same cocoa/ink, just less fade.
+   ================================================================== */
+
+/* Big step numbers 01-04: decorative but still read as content */
+.step__no{ opacity:.42; }
+.step__body{ opacity:.9; }
+.step__tags li{ opacity:.85; }
+
+/* service index numbers, marquee labels, card numbers */
+.svc-index .n{ color:var(--ink-soft); }
+.strip__lbl{ opacity:1; }
+.card__no{ opacity:.85; }
+
+/* quiz */
+#quiz .lede{ opacity:.85 !important; }
+#qLabel, #qPct{ opacity:.85 !important; }
+
+/* stats */
+.stats__label{ opacity:.78; }
+.stats__num small{ opacity:.6; }
+.stats{ padding-bottom:clamp(40px,6vh,72px); }
+.quote{ padding-top:clamp(56px,9vh,110px); }
+
+/* CEO block: heading overflowed its column by ~100px on desktop */
+.team__ceo-name{ font-size:clamp(1.8rem,3.1vw,2.7rem); overflow-wrap:break-word; max-width:100%; }
+.team__ceo-bio{ opacity:.82; }
+.team__ceo-quote-head span{ opacity:.8; }
+
+/* package cards: text on the open card */
+.pack__tag{ opacity:.85; }
+.pack__best{ opacity:.85; }
+.pack__list{ opacity:1; }
+.packs-cta__txt{ opacity:.85; }
+
+/* template cards: 10px fit labels were too small and too faint */
+.tplh__fit{ font-size:11.5px !important; opacity:1; color:var(--cocoa) !important; }
+.tplh__row{ color:var(--ink-soft); }
+
+/* footer legal links */
+.foot__legal-links a{ opacity:1; }
+
+/* Mobile hero proof chips: sat on top of the crown and the white chip
+   washed out "98%". Push them below the mark and make the chip solid. */
+@media (max-width:720px){
+  .hero__proof{ margin-top:clamp(56px,9vh,90px); position:relative; z-index:2; }
+  .hero__proof li{ background:rgba(255,255,255,.92); color:var(--ink); }
+}
+
+/* Anchored jumps landed with the floating em badge sitting on the
+   section label. Leave room for it. */
+section[id]{ scroll-margin-top:96px; }
+
+/* Lone last words on headings and paragraphs */
+h1, h2, h3, .h2, .stats__heading, .team__ceo-name{ text-wrap:balance; }
+p, .lede, li{ text-wrap:pretty; }
+
+/* Fewer repeated eyebrow labels: keep them on the hero, packages,
+   SEO and the closing CTA; drop the rest so headings lead. */
+#services .eyebrow, #showreel .eyebrow, #process .eyebrow,
+#quiz .eyebrow, .stats__eyebrow, .team__ceo-eyebrow,
+#templates .eyebrow{ display:none !important; }
+
+/* audit fixes, second pass */
+.step__no{ opacity:.6; }
+.pack__tag{ font-size:11px !important; }
+#testimonials .eyebrow{ color:var(--cocoa); opacity:1; }
+.team__ceo-feat p{ opacity:.85 !important; color:var(--ink-soft); }
+.team__ceo-quote-head span{ font-size:12px; }
+@media (max-width:720px){
+  .hero__proof b{ color:var(--ink) !important; }
+}

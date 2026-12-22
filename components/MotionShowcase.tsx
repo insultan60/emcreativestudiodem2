@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MOTION_SERVICES } from "@/lib/motionServices";
 import { MOTION_WORK } from "@/lib/motionWork";
 
@@ -95,6 +95,15 @@ type Geo = {
 
 export default function MotionShowcase() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [peek, setPeek] = useState<number | null>(null);
+  const [svc, setSvc] = useState<number | null>(null);
+  useEffect(() => {
+    if (peek === null && svc === null) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setPeek(null); setSvc(null); } };
+    document.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.documentElement.style.overflow = ""; };
+  }, [peek, svc]);
   const stageRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const line1 = useRef<HTMLSpanElement>(null);
@@ -333,6 +342,7 @@ export default function MotionShowcase() {
                       key={n}
                       href={`/motion/${c.slug}`}
                       tabIndex={-1}
+                      onClick={(e) => { e.preventDefault(); setPeek(Math.floor(n / SLICES)); }}
                       ref={(el) => { segs.current[n] = el; }}
                       className="dim__seg"
                     >
@@ -355,6 +365,7 @@ export default function MotionShowcase() {
                   className="dim__tile"
                   href={`/motion#${s.slug}`}
                   tabIndex={-1}
+                  onClick={(e) => { e.preventDefault(); setSvc(i); }}
                   style={{ opacity: 0 }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -378,6 +389,68 @@ export default function MotionShowcase() {
           </div>
         </div>
       </div>
+      {peek !== null && (() => {
+        const w = CARDS[peek];
+        return (
+          <div className="wkm" role="dialog" aria-modal="true" aria-labelledby="wkmTitle" onClick={() => setPeek(null)}>
+            <div className="wkm__card" onClick={(e) => e.stopPropagation()}>
+              <button className="wkm__x" type="button" aria-label="Close" onClick={() => setPeek(null)}>&times;</button>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="wkm__img" src={w.img} alt={w.alt} />
+              <div className="wkm__body">
+                <span className="wkm__kind">{w.kind} · {w.brand}</span>
+                <h3 className="wkm__ttl" id="wkmTitle">{w.title}</h3>
+                <p className="wkm__intro">{w.intro}</p>
+                <ul className="wkm__pts">
+                  {w.points.slice(0, 3).map((p) => (<li key={p.t}><b>{p.t}</b> {p.b}</li>))}
+                </ul>
+                <div className="wkm__acts">
+                  {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                  <a className="wkm__more" href={`/motion/${w.slug}`}>See full project <span aria-hidden="true">→</span></a>
+                  <button className="wkm__next" type="button" onClick={() => setPeek((peek + 1) % CARDS.length)}>Next piece</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+      {svc !== null && (() => {
+        const v = MOTION_SERVICES[svc];
+        const work = CARDS.map((w, k) => ({ w, k })).filter(({ w }) => w.service === v.slug);
+        return (
+          <div className="wkm" role="dialog" aria-modal="true" aria-labelledby="svmTitle" onClick={() => setSvc(null)}>
+            <div className="wkm__card" onClick={(e) => e.stopPropagation()}>
+              <button className="wkm__x" type="button" aria-label="Close" onClick={() => setSvc(null)}>&times;</button>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="wkm__img" src={v.tile} alt={v.alt} />
+              <div className="wkm__body">
+                <span className="wkm__kind">{v.no} · {v.tag}</span>
+                <h3 className="wkm__ttl" id="svmTitle">{v.name}</h3>
+                <p className="wkm__intro">{v.blurb}</p>
+                {work.length > 0 && (
+                  <div className="wkm__work">
+                    <span className="wkm__sub">Sample work</span>
+                    <div className="wkm__thumbs">
+                      {work.map(({ w, k }) => (
+                        <button key={w.slug} type="button" className="wkm__thumb" onClick={() => { setSvc(null); setPeek(k); }}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={w.img} alt="" />
+                          <span>{w.kind}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div className="wkm__acts">
+                  {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                  <a className="wkm__more" href={`/motion#${v.slug}`}>See this service <span aria-hidden="true">→</span></a>
+                  <button className="wkm__next" type="button" onClick={() => setSvc((svc + 1) % MOTION_SERVICES.length)}>Next service</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </section>
   );
 }
