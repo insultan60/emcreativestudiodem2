@@ -202,6 +202,7 @@ export const SITE_BODY_BOTTOM = `
 
     <div class="deck armed" id="deck">
       <article class="card" data-i="0">
+        <img class="card__img" src="/images/motion/ig-post.webp" alt="" loading="lazy" decoding="async">
         <div class="card__top"><span class="card__no">01 / Social</span><div class="card__mark"></div></div>
         <div>
           <h3 class="card__ttl">Social Media Management</h3>
@@ -209,6 +210,7 @@ export const SITE_BODY_BOTTOM = `
         </div>
       </article>
       <article class="card" data-i="1">
+        <img class="card__img" src="/images/motion/brand.webp" alt="" loading="lazy" decoding="async">
         <div class="card__top"><span class="card__no">02 / Brand</span><div class="card__mark"></div></div>
         <div>
           <h3 class="card__ttl">Branding &amp; Strategy</h3>
@@ -216,6 +218,7 @@ export const SITE_BODY_BOTTOM = `
         </div>
       </article>
       <article class="card" data-i="2">
+        <img class="card__img" src="/images/motion/reels.webp" alt="" loading="lazy" decoding="async">
         <div class="card__top"><span class="card__no">03 / Content</span><div class="card__mark"></div></div>
         <div>
           <h3 class="card__ttl">Content Creation</h3>
@@ -223,6 +226,7 @@ export const SITE_BODY_BOTTOM = `
         </div>
       </article>
       <article class="card" data-i="3">
+        <img class="card__img" src="/images/motion/email.webp" alt="" loading="lazy" decoding="async">
         <div class="card__top"><span class="card__no">04 / Email</span><div class="card__mark"></div></div>
         <div>
           <h3 class="card__ttl">Email Marketing</h3>
@@ -230,6 +234,7 @@ export const SITE_BODY_BOTTOM = `
         </div>
       </article>
       <article class="card" data-i="4">
+        <img class="card__img" src="/images/motion/print.webp" alt="" loading="lazy" decoding="async">
         <div class="card__top"><span class="card__no">05 / Print</span><div class="card__mark"></div></div>
         <div>
           <h3 class="card__ttl">Print &amp; Digital Marketing</h3>
@@ -237,6 +242,7 @@ export const SITE_BODY_BOTTOM = `
         </div>
       </article>
       <article class="card" data-i="5">
+        <img class="card__img" src="/images/motion/meta-ad.webp" alt="" loading="lazy" decoding="async">
         <div class="card__top"><span class="card__no">06 / Ads</span><div class="card__mark"></div></div>
         <div>
           <h3 class="card__ttl">Digital Advertising</h3>
@@ -250,7 +256,7 @@ export const SITE_BODY_BOTTOM = `
         <svg class="crown" viewBox="0 0 120 74"><use href="#crown"/></svg>
         What we do
       </span>
-      <h2 class="h2" data-rise>All your marketing, <span class="tint">one studio</span></h2>
+      <h2 class="h2 svc-h" data-rise>All your marketing, <em class="tint">one studio.</em></h2>
       <p class="lede" data-rise style="margin-top:18px">
         Most agencies hand you a channel. We run your whole marketing: social, content, email, ads and
         print, under one brand, so every post, campaign and listing launch says the same thing.

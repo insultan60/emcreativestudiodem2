@@ -288,21 +288,39 @@ if (deck) {
   let active = 0;
 
   const n = cards.length;
+  /* Photo pile: the front card sits square, the rest peek out at fixed
+     "hand-dropped" angles. Advancing sends the front card down and behind. */
+  const PILE = [[0,0,0],[-4,-12,8],[3.5,14,12],[-2,-6,16],[5,9,20],[-6,-15,24]];
   function lay(){
     cards.forEach((c,i) => {
       const order = (i - active + n) % n;              /* 0 = front */
-      const side  = order % 2 === 1 ? 1 : -1;
-      const depth = Math.ceil(order / 2);
-      c.style.setProperty('--rot', (side * depth * 7.5) + 'deg');
-      c.style.setProperty('--dx',  (side * depth * 30) + 'px');
-      c.style.setProperty('--sc',  (1 - depth*.05).toFixed(3));
-      c.style.setProperty('--bl',  (depth * 1.6).toFixed(1) + 'px');
-      c.style.zIndex = String(30 - order);
-      c.style.opacity = depth > 2 ? '0' : String(1 - depth*.22);
+      const pv = PILE[order] || PILE[PILE.length-1];
+      c.style.setProperty('--rot', pv[0] + 'deg');
+      c.style.setProperty('--dx',  pv[1] + 'px');
+      c.style.setProperty('--dy',  pv[2] * .35 + 'px');
+      c.style.setProperty('--sc',  (1 - order*.025).toFixed(3));
+      c.style.setProperty('--bl',  '0px');
+      if (!c.classList.contains('is-sinking')) c.style.zIndex = String(30 - order);
+      c.style.opacity = '1';
+      c.classList.toggle('is-front', order === 0);
     });
     items.forEach((li,i) => li.setAttribute('aria-selected', String(i === active)));
   }
-  const go = i => { active = (i + cards.length) % cards.length; lay(); };
+  const go = i => {
+    const next = (i + cards.length) % cards.length;
+    if (next === active) return;
+    const fwd = ((next - active + n) % n) <= n/2;
+    const leaving = cards[active];
+    active = next;
+    if (fwd && !RM) {
+      /* front card drops toward the viewer, then slides to the back of the pile */
+      leaving.classList.remove('is-sinking'); void leaving.offsetWidth;
+      leaving.classList.add('is-sinking');
+      setTimeout(() => { leaving.style.zIndex = '1'; }, 430);
+      setTimeout(() => { leaving.classList.remove('is-sinking'); lay(); }, 960);
+    }
+    lay();
+  };
 
   cards.forEach((c,i) => c.addEventListener('click', () => go(i === active ? active+1 : i)));
   items.forEach((li,i) => li.querySelector('button').addEventListener('click', () => go(i)));
@@ -320,15 +338,60 @@ if (deck) {
   const stage = deck.closest('.svc-stage');
   if (stage && !RM && matchMedia('(min-width:901px)').matches) {
     stage.classList.add('is-scrolly');
-    let tk = 0;
-    const onS = () => { tk = 0;
-      const b = stage.getBoundingClientRect(), run = stage.offsetHeight - innerHeight;
-      const p = Math.min(.999, Math.max(0, -b.top / run));
-      const i = Math.floor(p * n);
-      if (i !== active) { deck.classList.remove('armed'); go(i); }
+    /* Scrubbed, not timed: the card's position IS the scroll position, so it
+       moves exactly as far as you scroll and reverses when you scroll back.
+       Each step holds briefly, then the front card travels out, drops behind
+       the pile and slides in at the back while the rest step forward. */
+    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+    const mix = (a, b, t) => a + (b - a) * t;
+    const put = (c, dx, dy, r, sc, z) => {
+      c.style.transform = `translate(-50%,-50%) translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+      c.style.zIndex = String(z);
     };
-    addEventListener('scroll', () => { if (!tk) { tk = 1; requestAnimationFrame(onS); } }, {passive:true});
-    onS();
+    const P = o => { const v = PILE[o]; return [v[1], v[2]*.35, v[0], 1 - o*.025]; };
+    let tgt = 0, cur = 0, raf2 = 0;
+    function render(f) {
+      const i = Math.min(n - 1, Math.floor(f)), t = f - i;
+      const u = i >= n - 1 ? 0 : ease(Math.min(1, Math.max(0, (t - .25) / .75)));
+      cards.forEach((c, j) => {
+        const o = (j - i + n) % n;
+        if (o === 0) {
+          const w = c.offsetWidth, h = c.offsetHeight;
+          const OUT = [-w*.66, h*.3, -14, .97], END = P(n - 1);
+          if (u < .5) { const k = u / .5;  const A = P(0);
+            put(c, mix(A[0],OUT[0],k), mix(A[1],OUT[1],k), mix(A[2],OUT[2],k), mix(A[3],OUT[3],k), 40);
+          } else { const k = (u - .5) / .5;
+            put(c, mix(OUT[0],END[0],k), mix(OUT[1],END[1],k), mix(OUT[2],END[2],k), mix(OUT[3],END[3],k), 1);
+          }
+        } else {
+          const A = P(o), B = P(o - 1);
+          put(c, mix(A[0],B[0],u), mix(A[1],B[1],u), mix(A[2],B[2],u), mix(A[3],B[3],u), 30 - o);
+        }
+        c.style.opacity = '1';
+        c.classList.toggle('is-front', o === (u > .5 ? 1 : 0));
+      });
+      const shown = u > .5 ? i + 1 : i;
+      if (shown !== active) { active = shown; items.forEach((li,k) => li.setAttribute('aria-selected', String(k === active))); }
+    }
+    const target = () => {
+      const b = stage.getBoundingClientRect(), run = stage.offsetHeight - innerHeight;
+      return Math.min(1, Math.max(0, -b.top / run)) * (n - 1);
+    };
+    const loop = () => {
+      cur += (tgt - cur) * .14;
+      if (Math.abs(tgt - cur) < .0005) cur = tgt;
+      render(cur);
+      raf2 = cur === tgt ? 0 : requestAnimationFrame(loop);
+    };
+    const kick = () => { tgt = target(); deck.classList.remove('armed'); if (!raf2) raf2 = requestAnimationFrame(loop); };
+    addEventListener('scroll', kick, {passive:true});
+    addEventListener('resize', kick);
+    /* clicks jump the scroll to that service instead of animating on their own */
+    const jump = k => { const top = stage.getBoundingClientRect().top + scrollY + (stage.offsetHeight - innerHeight) * (k / (n - 1));
+      scrollTo({ top, behavior:'smooth' }); };
+    cards.forEach((c,k) => c.addEventListener('click', e => { e.stopImmediatePropagation(); jump(Math.min(n-1, active + 1)); }, true));
+    items.forEach((li,k) => li.querySelector('button').addEventListener('click', e => { e.stopImmediatePropagation(); jump(k); }, true));
+    tgt = cur = target(); render(cur);
   }
 
   if (FINE && !RM) {
